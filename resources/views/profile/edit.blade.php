@@ -148,6 +148,9 @@
 
 
 
+                        {{-- Commented out - will be needed later --}}
+                        {{-- KYC Form --}}
+                        {{--
                         <h4 class=" col-md-4 grid-margin stretch-card card-title">KYC</h4>
 
                         <form method="post" action="{{ url('kyc.process') }}" class="forms-sample"
@@ -200,9 +203,9 @@
                                     <select class="form-control" name="id_type" required>
                                         <option value="">Select an ID type</option>
                                         <option value="national_id">National ID</option>
-                                        <option value="driver_license">Driver’s License</option>
+                                        <option value="driver_license">Driver's License</option>
                                         <option value="passport">International Passport</option>
-                                        <option value="voters_card">Voter’s Card</option>
+                                        <option value="voters_card">Voter's Card</option>
                                     </select>
                                 </div>
                             </div>
@@ -242,6 +245,7 @@
                                 </div>
                             </div>
                         </form>
+                        --}}
 
 
                     </div>
@@ -273,6 +277,9 @@
 
                     <div  class="  card-body">
 
+                        {{-- Commented out - will be needed later --}}
+                        {{-- WALLET KYC Form --}}
+                        {{--
                         <h4 class=" col-md-4 grid-margin stretch-card card-title">WALLET KYC</h4>
 
                         <form method="post" action="{{ route('wallet.kyc.process') }}" class="forms-sample"
@@ -303,6 +310,7 @@
                                 </div>
                             </div>
                         </form>
+                        --}}
 
 
                     </div>

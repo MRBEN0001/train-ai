@@ -26,9 +26,17 @@ class CompanyWalletResource extends Resource
         return $form
             ->schema(
                 [
-                    Forms\Components\TextInput::make('coin')->required(),
-                    Forms\Components\TextInput::make('abbr')->required(),
-                    Forms\Components\TextInput::make('wallet_address')->required(),
+                    Forms\Components\TextInput::make('coin')
+                        ->required()
+                        ->unique(ignoreRecord: true, table: 'company_wallets', column: 'coin')
+                        ->helperText('The coin name (e.g., USDT). Users will see this when setting up their wallet. Only one entry per coin is allowed.'),
+                    Forms\Components\TextInput::make('abbr')
+                        ->required()
+                        ->helperText('Abbreviation (e.g., USDT)'),
+                    Forms\Components\TextInput::make('wallet_address')
+                        ->required()
+                        ->label('Company Wallet Address')
+                        ->helperText('This is the wallet address where users will send deposits.'),
                 ]
             );
     }
@@ -48,7 +56,7 @@ class CompanyWalletResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                // Tables\Actions\DeleteBulkAction::make(),
+                Tables\Actions\DeleteBulkAction::make(),
             ]);
     }
 
@@ -69,6 +77,7 @@ class CompanyWalletResource extends Resource
     }
     public static function canDelete(Model $record): bool
     {
-        return false;
+        // Allow deletion if no coins are using this wallet
+        return $record->coins()->count() === 0;
     }
 }

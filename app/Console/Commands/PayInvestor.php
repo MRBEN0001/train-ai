@@ -5,11 +5,13 @@ namespace App\Console\Commands;
 use Carbon\Carbon;
 use App\Models\Coin;
 use App\Models\User;
+use App\Models\AgToken;
 use App\Mail\AdminMail;
 use App\Models\Investment;
 use Illuminate\Console\Command;
 use App\Models\ReferralCommission;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\InvestorWasPaidTodayMail;
 use App\Mail\InvestorPaymentCompletedMail;
@@ -38,94 +40,201 @@ class PayInvestor extends Command
      */
     public function handle()
     {
-        DB::transaction(function () {
+        $paidInvestments = [];
+        
+        DB::transaction(function () use (&$paidInvestments) {
             $activeInvestments = Investment::where('status', investmentStatuses()['active'])->get();
 
             foreach ($activeInvestments as $investment) {
-                // Parse the start date and the next payment date using Carbon
                 $startDate = Carbon::parse($investment->start_date);
-                $nextPaymentDate = $investment->next_payment_date ? Carbon::parse($investment->next_payment_date) : $startDate;
-                $lastPaymentDate = $investment->last_payment_date ? Carbon::parse($investment->last_payment_date) : null;
+                $investmentEndDate = Carbon::parse($investment->investment_end_date)->startOfDay();
+                $today = Carbon::today();
+                $nextPaymentDate = $investment->next_payment_date ? Carbon::parse($investment->next_payment_date)->startOfDay() : $startDate->copy()->addDay();
+                $lastPaymentDate = $investment->last_payment_date ? Carbon::parse($investment->last_payment_date)->startOfDay() : null;
 
-                // Check if today is a weekday and the next payment date is today or has passed
-                if ($nextPaymentDate->isWeekday() && $nextPaymentDate->lte(Carbon::now())) {
-                    // Ensure the payment is only made once per day
-                    if ($lastPaymentDate === null || $lastPaymentDate->lt(Carbon::today())) {
-                        // Fetch the coin invested by the user for this investment
-                        $coinInvested = Coin::where('user_id', $investment->user_id)
-                            ->where('company_wallet_id', $investment->company_wallet_id)
-                            ->first();
-
-                        // Update the coin balance by adding the ROI for this payment
-                        $updateCoinBalance = $coinInvested->update([
-                            'balance' => $coinInvested->balance + $investment->roi
-                        ]);
-
-                        if ($updateCoinBalance) {
-                            // Update the user account balance and earned total
-                            $investment->user->account->update([
-                                'balance' => $investment->user->account->balance + $investment->roi,
-                                'earned_total' => $investment->user->account->earned_total + $investment->roi
-                            ]);
-
-
-
-                            // Handle referral payment if applicable
-                            if ($investment->user->referral) {
-                                $this->payInvestorReferral($investment);
-                            }
-
-                            // Update the last payment date to today
-                            $investment->update([
-                                'last_payment_date' => Carbon::today()
-                            ]);
-
+                // Check if today is the payment date and payment hasn't been made today
+                // Compare dates only (not datetime) to ensure it works regardless of time of day
+                $shouldPayToday = ($today->toDateString() >= $nextPaymentDate->toDateString()) && ($lastPaymentDate === null || $lastPaymentDate->toDateString() != $today->toDateString());
+                $isLastDay = $today->eq($investmentEndDate);
+                $hasEnded = $today->gt($investmentEndDate);
                 
-
-
-                            // Send payment completed email to the investor
-                            $investorEmailSent = Mail::to($investment->user->email)->send(new InvestorPaymentCompletedMail([
-                                'name' => $investment->user->name,
-                                'roi' => $investment->roi,
-                                'coin' => $investment->companyWallet->coin,
-                            ]));
-                        }
-
-
-                        // If the investor's email was successfully sent, send admin notification
-                        if ($investorEmailSent) {
-                         Mail::to('abuguruth2022@gmail.com')->send(new InvestorWasPaidTodayMail([
-       
-                         ]));
-                        }
-
-                        // Calculate the next payment date by adding 1 weekday
-                        $workingDaysPaid = $investment->working_days_paid + 1;
-                        $investment->update([
-                            'next_payment_date' => $nextPaymentDate->copy()->addWeekday(),
-                            'working_days_paid' => $workingDaysPaid
+                // If investment has ended (past the end date), close it and return capital
+                if ($hasEnded && $investment->status === investmentStatuses()['active']) {
+                    $coinInvested = Coin::where('user_id', $investment->user_id)
+                        ->where('company_wallet_id', $investment->company_wallet_id)
+                        ->first();
+                    
+                    if ($coinInvested) {
+                        // Return capital to coin wallet
+                        $coinInvested->update([
+                            'balance' => $coinInvested->balance + $investment->amount
                         ]);
-
-                        // Close the investment after 6 working days of payments
-                        if ($workingDaysPaid >= 6) {
-                            $coinInvested->update([
-                                'balance' => $coinInvested->balance + $investment->amount
-                            ]);
-                            $investment->user->account->update([
-                                'balance' => $investment->user->account->balance + $investment->amount,
-                            ]);
-                            $investment->update([
-                                'status' => investmentStatuses()['closed']
-                            ]);
-                        }
-                        $data = ['subject' => 'New Payment Notification', 'name' => $investment->user->name, 'roi' => $investment->roi, 'coin' => $investment->companyWallet->coin];
-                        Mail::to(config('app.email'))->send(new AdminMail($data));
-
-                        print('Payments made succesfully');
+                        
+                        // Return capital to account balance
+                        $investment->user->account->update([
+                            'balance' => $investment->user->account->balance + $investment->amount,
+                        ]);
                     }
+                    
+                    // Close the investment
+                    $investment->update([
+                        'status' => investmentStatuses()['closed']
+                    ]);
+                    
+                    continue;
+                }
+
+                // Check if today is the payment date (including the last day)
+                if ($shouldPayToday || $isLastDay) {
+                    $coinInvested = Coin::where('user_id', $investment->user_id)
+                        ->where('company_wallet_id', $investment->company_wallet_id)
+                        ->first();
+
+                    if (!$coinInvested) {
+                        continue;
+                    }
+
+                    // Use the stored ROI value which already includes the no-withdrawal bonus
+                    // The bonus was calculated and stored when the investment was created
+                    $totalDailyReturn = floatval($investment->roi);
+                    
+                    // Get user account (still needed for other operations)
+                    $account = $investment->user->account;
+
+                    // Update coin balance
+                    $coinInvested->update([
+                        'balance' => $coinInvested->balance + $totalDailyReturn
+                    ]);
+
+                    // Update account balance
+                    $account->update([
+                        'balance' => $account->balance + $totalDailyReturn,
+                        'earned_total' => $account->earned_total + $totalDailyReturn
+                    ]);
+                    
+                    // Note: AG tokens for no-withdrawal bonus are now given when investment is created,
+                    // not during daily payments. This was moved to InvestmentService.
+
+                    // Update last payment date
+                    $investment->update([
+                        'last_payment_date' => Carbon::today(),
+                        'next_payment_date' => Carbon::tomorrow(),
+                        'working_days_paid' => $investment->working_days_paid + 1
+                    ]);
+                    
+                    // If today is the last day (investment_end_date), also return capital and close investment
+                    if ($isLastDay) {
+                        // Return capital to coin wallet
+                        $coinInvested->update([
+                            'balance' => $coinInvested->balance + $investment->amount
+                        ]);
+                        
+                        // Return capital to account balance
+                        $account->update([
+                            'balance' => $account->balance + $investment->amount,
+                        ]);
+                        
+                        // Close the investment
+                        $investment->update([
+                            'status' => investmentStatuses()['closed']
+                        ]);
+                    }
+
+                    // Store investment details for email sending after transaction commits
+                    $paidInvestments[] = [
+                        'user_id' => $investment->user_id,
+                        'user_email' => $investment->user->email,
+                        'user_name' => $investment->user->name,
+                        'roi' => $totalDailyReturn,
+                        'coin' => $investment->companyWallet->coin,
+                    ];
+
+                    // Admin email notification removed - users are the only ones receiving ROI payment emails
+                    // $data = ['subject' => 'New Payment Notification', 'name' => $investment->user->name, 'roi' => $totalDailyReturn, 'coin' => $investment->companyWallet->coin];
+                    // try {
+                    //     Mail::to(config('app.email'))->send(new AdminMail($data));
+                    // } catch (\Throwable $e) {
+                    //     // Log error but continue
+                    // }
                 }
             }
+            
+            // Process no-withdrawal bonus tracking (run monthly check)
+            $this->updateNoWithdrawalBonuses();
         });
+        
+        // Send emails AFTER transaction commits to ensure all payments are processed
+        // This ensures every paid investor receives their email notification
+        foreach ($paidInvestments as $paidInvestment) {
+            $this->sendPaymentEmail($paidInvestment);
+        }
+        
+        return Command::SUCCESS;
+    }
+    
+    /**
+     * Send ROI payment email to investor
+     * Separated to ensure emails are sent even if one fails
+     */
+    private function sendPaymentEmail($paidInvestment)
+    {
+        try {
+            $userEmail = $paidInvestment['user_email'] ?? null;
+            
+            if (empty($userEmail)) {
+                Log::warning("PayInvestor: User ID {$paidInvestment['user_id']} has no email address. Skipping email notification.");
+                return;
+            }
+            
+            // Force synchronous sending (not queued) to ensure immediate delivery
+            Mail::to($userEmail)->send(new InvestorPaymentCompletedMail([
+                'name' => $paidInvestment['user_name'],
+                'roi' => $paidInvestment['roi'],
+                'coin' => $paidInvestment['coin'],
+            ]));
+            
+            Log::info("PayInvestor: ROI payment email sent successfully to {$userEmail} (User ID: {$paidInvestment['user_id']}, Amount: {$paidInvestment['roi']})");
+            
+        } catch (\Throwable $e) {
+            // Log error with details but continue processing other investors
+            $userEmail = $paidInvestment['user_email'] ?? 'no email';
+            Log::error("PayInvestor: Failed to send ROI payment email to User ID {$paidInvestment['user_id']} ({$userEmail})", [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'investment_data' => $paidInvestment
+            ]);
+        }
+    }
+    
+    private function updateNoWithdrawalBonuses()
+    {
+        // Update months_without_withdrawal for all users
+        $users = User::whereHas('account')->get();
+        
+        foreach ($users as $user) {
+            $account = $user->account;
+            if (!$account) continue;
+            
+            if ($account->last_withdrawal_date) {
+                // User has withdrawn before - count months since last withdrawal
+                $lastWithdrawal = Carbon::parse($account->last_withdrawal_date);
+                $monthsSinceWithdrawal = $lastWithdrawal->diffInMonths(Carbon::now());
+                
+                if ($monthsSinceWithdrawal > $account->months_without_withdrawal) {
+                    $account->update([
+                        'months_without_withdrawal' => $monthsSinceWithdrawal
+                    ]);
+                }
+            } else {
+                // User never withdrew - count from account creation
+                $monthsSinceAccount = Carbon::parse($account->created_at)->diffInMonths(Carbon::now());
+                if ($monthsSinceAccount > $account->months_without_withdrawal) {
+                    $account->update([
+                        'months_without_withdrawal' => $monthsSinceAccount
+                    ]);
+                }
+            }
+        }
     }
 
 
@@ -140,26 +249,7 @@ class PayInvestor extends Command
 
     private function payInvestorReferral($investment)
     {
-        $investorReferral = $this->getInvestorReferral($investment->user_id);
-
-        $referralCommission = ReferralCommission::where('user_id', $investorReferral->id)->where('investment_id', $investment->id)->where('is_paid', false)->first();
-
-        if ($referralCommission) {
-            $bonus = $investment->amount * ($investment->plan->referral_bonus / 100);
-            $investorReferral->account->update([
-                // 'balance' => $investorReferral->account->balance + $referralCommission->commission,
-                'total_referral_commission' => $investorReferral->account->total_referral_commission + $bonus
-            ]);
-
-            $referralCommission->update([
-                'is_paid' => true,
-            ]);
-
-            Mail::to($investorReferral->email)->send(new PartnersPaymentCompletedMail([
-                'name' => $investorReferral->name,
-                'commission' => $bonus,
-                'investorName' => $investment->user->name
-            ]));
-        }
+        // New referral system: $1 per referral (paid when investment is made, not daily)
+        // This is handled in InvestmentService, so this method is kept for compatibility
     }
 }

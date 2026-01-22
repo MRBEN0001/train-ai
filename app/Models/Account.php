@@ -15,7 +15,14 @@ class Account extends Model
         'balance',
         'earned_total',
         'total_referral_commission',
+        'ag_tokens',
+        'last_withdrawal_date',
+        'months_without_withdrawal',
         'status',
+    ];
+
+    protected $casts = [
+        'last_withdrawal_date' => 'date',
     ];
 
     public function user(): BelongsTo

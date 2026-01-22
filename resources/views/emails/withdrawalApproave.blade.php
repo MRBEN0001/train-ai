@@ -142,12 +142,14 @@
                     <!-- COPY -->
                     <tr>
                         <td bgcolor="#ffffff" align="left" style="padding: 20px 30px 20px 30px; color: #666666; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 400; line-height: 25px;">
-                            <p style="margin: 0;"> Hello {{ $data['name'] }}, <br>
-                                <strong> ${{ $data['amount'] }}</strong> has been successfully sent to your <strong>{{ $data['coin'] }} </strong> account
-                                <strong>{{ $data['wallet_address'] }}</strong> <br>
-                                Transaction batch is n/a
-                                {{-- has been completed. --}}
-                            </p>
+                            <p style="margin: 0;">Hello {{ $data['name'] }},</p>
+                            <br>
+                            <p style="margin: 0;">Your withdrawal request has been approved and processed.</p>
+                            <br>
+                            <p style="margin: 0;"><strong>${{ number_format($data['net_amount'], 2) }}</strong> has been sent to your <strong>{{ $data['coin'] }}</strong> wallet:</p>
+                            <p style="margin: 5px 0; word-break: break-all;"><strong>{{ $data['wallet_address'] }}</strong></p>
+                            <br>
+                            <p style="margin: 0;"><small>Note: A withdrawal fee of ${{ number_format($data['fee'], 2) }} was deducted from your requested amount of ${{ number_format($data['amount'], 2) }}.</small></p>
                         </td>
                     </tr>
                  

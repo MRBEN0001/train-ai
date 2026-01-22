@@ -4,6 +4,7 @@ namespace App\Filament\Resources\WithdrawalResource\Pages;
 
 use Filament\Pages\Actions;
 use App\Models\CompanyWallet;
+use App\Models\Coin;
 use Illuminate\Support\Facades\Log;
 use App\Mail\WithdrawalApproaveMail;
 use Illuminate\Support\Facades\Mail;
@@ -23,15 +24,20 @@ class EditWithdrawal extends EditRecord
                         'status' => withdrawalStatuses()['approaved'],
                     ]);
 
-                    $selectedCoin = getSelectedCoin($this->record->user->id, $this->record->company_wallet_id);
+                    // Get the user's coin wallet for this withdrawal
+                    $selectedCoin = Coin::where('user_id', $this->record->user->id)
+                        ->where('company_wallet_id', $this->record->company_wallet_id)
+                        ->first();
                     $coinName = CompanyWallet::find($this->record->company_wallet_id);
 
                     try {
                         Mail::to($this->record->user->email)->send(new WithdrawalApproaveMail([
                             'name' => $this->record->user->name,
                             'amount' => $this->record->amount,
-                            'wallet_address' => $selectedCoin->wallet_address,
-                            'coin' => $coinName->coin
+                            'net_amount' => $this->record->net_amount,
+                            'fee' => $this->record->fee,
+                            'wallet_address' => $selectedCoin ? $selectedCoin->wallet_address : 'N/A',
+                            'coin' => $coinName ? $coinName->coin : 'N/A'
                         ]));
                         $this->notify('success', 'Withdrawal Approved');
                     } catch (\Throwable $error) {

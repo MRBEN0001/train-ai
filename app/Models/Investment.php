@@ -24,6 +24,8 @@ class Investment extends Model
         'status',
         'has_withdrawn',
         'start_date',
+        'lock_date',
+        'investment_end_date',
         'next_payment_date',
         'working_days_paid',
         'last_payment_date',
@@ -32,6 +34,8 @@ class Investment extends Model
 
     protected $casts = [
         'last_payment_date' => 'datetime',
+        'lock_date' => 'date',
+        'investment_end_date' => 'date',
     ];
     public function user(): BelongsTo
     {

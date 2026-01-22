@@ -4,9 +4,16 @@
     <div>
         <!-- Section Title Starts -->
         <div class="row text-center">
-            <h2 class="title-head hidden-xs">member <span>login</span></h2>
+            <h2 class="title-head">member <span>login</span></h2>
         </div>
         <!-- Section Title Ends -->
+        <!-- Error Message Starts -->
+        @if ($errors->any())
+            <div class="form-group">
+                <div class="alert text-danger text-center">Wrong details</div>
+            </div>
+        @endif
+        <!-- Error Message Ends -->
         <!-- Form Starts -->
         <form method="post" action="/login">
             @csrf

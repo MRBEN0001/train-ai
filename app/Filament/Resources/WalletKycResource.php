@@ -64,5 +64,11 @@ class WalletKycResource extends Resource
             'create' => Pages\CreateWalletKyc::route('/create'),
             'edit' => Pages\EditWalletKyc::route('/{record}/edit'),
         ];
-    }    
+    }
+
+    // Commented out - will be needed later
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
 }

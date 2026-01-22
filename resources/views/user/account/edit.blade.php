@@ -36,27 +36,26 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="box-body">
-                                    <h5 class="box-title text-info mb-0 mt-20"><span>Select the coin
-                                            that you may with to change the wallet address</span>
+                                    <h5 class="box-title text-info mb-0 mt-20"><span>Update your USDT wallet address on NEAR blockchain</span>
                                     </h5>
                                     <hr class="my-15">
                                     <div class="form-group">
-                                        <label class="form-label">New Address</label>
-                                        <input type="text" class="form-control" placeholder="Enter amount to invest"
-                                            name="walletAddress">
+                                        <label class="form-label">New USDT Address (NEAR Chain)</label>
+                                        <input type="text" class="form-control" placeholder="Enter your USDT address on NEAR blockchain"
+                                            name="walletAddress" required>
                                     </div>
                                     <div class="row">
 
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label class="form-label">Select Coin</label>
-                                                <select class="form-select" name="coin">
+                                                <label class="form-label">Select Coin (USDT on NEAR)</label>
+                                                <select class="form-select" name="coin" required>
 
                                                     @forelse ($coins as $coin)
                                                         <option value="{{ $coin->companyWallet->id }}">
-                                                            {{ $coin->companyWallet->coin }}</option>
+                                                            {{ $coin->companyWallet->coin }} (NEAR Chain)</option>
                                                     @empty
-                                                        <h4>Contact Admin</h4>
+                                                        <h4>Please set up your USDT wallet address first</h4>
                                                     @endforelse
                                                 </select>
                                             </div>

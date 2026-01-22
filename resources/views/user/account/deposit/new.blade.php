@@ -21,14 +21,14 @@
                     <div class="form-group">
 
                         <div class="col-md-9">
-                            <label class="form-label">Select Coin</label>
+                            <label class="form-label">Select Coin (USDT on NEAR)</label>
                             <select class="form-control form-select" name="coin" required>
                                 @forelse ($coins as $coin)
                                 <option value="{{ $coin->companyWallet->id }}">
-                                    {{ $coin->companyWallet->coin }}
+                                    {{ $coin->companyWallet->coin }} (NEAR Chain)
                                 </option>
                                 @empty
-                                <h4>Contact Admin</h4>
+                                <h4>Please set up your USDT wallet address first</h4>
                                 @endforelse
                             </select>
                         </div>

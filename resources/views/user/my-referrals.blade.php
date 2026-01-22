@@ -22,6 +22,20 @@
                         <h6 class="font-weight-bold mb-0">{{config('app.currency') . number_format(me()->account->total_referral_commission) ?? '$0.00' }}</h6>
                     </div>
                 </div>
+                @php
+                    // Calculate AG tokens earned only from referrals (exclude no_withdrawal_bonus)
+                    $referralAgTokens = \App\Models\AgToken::where('user_id', me()->id)
+                        ->where('source', 'referral')
+                        ->sum('amount') ?? 0;
+                @endphp
+                <div class="bg-gray-dark d-flex d-md-block d-xl-flex flex-row py-3 px-4 px-md-3 px-xl-4 rounded mt-3">
+                    <div class="text-md-center text-xl-left">
+                        <h6 class="mb-1">AG Tokens (Referral)</h6>
+                    </div>
+                    <div class="align-self-center flex-grow text-right text-md-center text-xl-right py-md-2 py-xl-0">
+                        <h6 class="font-weight-bold mb-0">{{ number_format($referralAgTokens) }} AG</h6>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

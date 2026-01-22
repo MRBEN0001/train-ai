@@ -15,38 +15,38 @@ class PlanSeeder extends Seeder
      */
     public function run()
     {
+        // All plans have flat 1% daily return and 30-day investment period
+        // Referral is fixed at $1 + 100 AG tokens per referral
         Plan::create([
             'name' => 'Bronze',
-            'duration' => 1,
             'max' => 10000,
             'min' => 1000,
-            'percentage_return' => 5,
-            'referral_bonus' => 5
+            'percentage_return' => 1, // Not used, but kept for compatibility
+            'referral_bonus' => 1, // Not used, but kept for compatibility
         ]);
 
         Plan::create([
             'name' => 'Silver',
-            'duration' => 2,
             'max' => 20000,
             'min' => 2000,
-            'percentage_return' => 10,
-            'referral_bonus' => 10
+            'percentage_return' => 1,
+            'referral_bonus' => 1,
         ]);
+        
         Plan::create([
             'name' => 'Gold',
-            'duration' => 3,
             'max' => 30000,
             'min' => 3000,
-            'percentage_return' => 15,
-            'referral_bonus' => 15
+            'percentage_return' => 1,
+            'referral_bonus' => 1,
         ]);
+        
         Plan::create([
             'name' => 'Premium',
-            'duration' => 4,
             'max' => 40000,
             'min' => 4000,
-            'percentage_return' => 20,
-            'referral_bonus' => 20
+            'percentage_return' => 1,
+            'referral_bonus' => 1,
         ]);
     }
 }

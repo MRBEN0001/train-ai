@@ -58,12 +58,34 @@ class InvestmentResource extends Resource
                 Tables\Columns\TextColumn::make('amount'),
                 Tables\Columns\TextColumn::make('roi'),
                 Tables\Columns\TextColumn::make('transaction_reference'),
-                Tables\Columns\TextColumn::make('start_date'),
+                Tables\Columns\TextColumn::make('start_date')
+                    ->date(),
+                Tables\Columns\TextColumn::make('investment_end_date')
+                    ->label('End Date')
+                    ->date(),
                 // Tables\Columns\TextColumn::make('next_payment_date'),
                 Tables\Columns\TextColumn::make('working_days_paid')->label('Number of payment made'),
                 Tables\Columns\TextColumn::make('last_payment_date'),
                 // Tables\Columns\TextColumn::make('due_date')->searchable(),
-                Tables\Columns\TextColumn::make('status')->searchable(),
+                Tables\Columns\TextColumn::make('status')
+                    ->searchable()
+                    ->formatStateUsing(function ($state, $record) {
+                        $status = ucfirst($state);
+                        $color = '';
+                        
+                        if ($record->status === investmentStatuses()['active']) {
+                            $color = 'success'; // Green
+                        } elseif ($record->status === investmentStatuses()['closed']) {
+                            $color = 'danger'; // Red
+                        }
+                        
+                        if ($color) {
+                            return "<span class='badge badge-{$color}'>{$status}</span>";
+                        }
+                        
+                        return $status;
+                    })
+                    ->html(),
                 // Tables\Columns\TextColumn::make('has_withdrawn'),
             ])
             ->filters([
@@ -119,7 +141,7 @@ class InvestmentResource extends Resource
 
     protected static function getNavigationBadge(): ?string
     {
-        return self::getModel()::where('status', investmentStatuses()['pending'])->count();
+        return self::getModel()::where('status', investmentStatuses()['active'])->count();
     }
     // public static function canEdit(Model $record): bool
     // {

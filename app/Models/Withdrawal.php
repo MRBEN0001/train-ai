@@ -15,6 +15,8 @@ class Withdrawal extends Model
         'investment_id',
         'company_wallet_id',
         'amount',
+        'fee',
+        'net_amount',
         'status',
     ];
 

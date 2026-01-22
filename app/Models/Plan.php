@@ -20,6 +20,12 @@ class Plan extends Model
         'referral_bonus'
     ];
 
+    protected $attributes = [
+        'duration' => '30',
+        'percentage_return' => 1,
+        'referral_bonus' => 1,
+    ];
+
     public function investments(): HasMany
     {
         return $this->hasMany(Investment::class);

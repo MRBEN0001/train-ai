@@ -15,11 +15,11 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Ggraton'),
-    'email' => env('APP_Email', 'mailbitfi@gmail.com'),
+    'name' => env('APP_NAME', 'Atlas Group'),
+    'email' => env('APP_Email', 'mailatlasgroup@gmail.com'),
 
-    'mail_sender' => env('MAIL_SENDER', 'mailbitfi@gmail.com'),
-    'mail_to' => env('MAIL_TO', 'mailbitfi@gmail.com'),
+    'mail_sender' => env('MAIL_SENDER', 'mailatlasgroup@gmail.com'),
+    'mail_to' => env('MAIL_TO', 'mailatlasgroup@gmail.com'),
 
 
     /*

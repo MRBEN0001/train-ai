@@ -69,8 +69,7 @@
  --}}
 
 {{-- jivo chat --}}
-<script src="//code.jivosite.com/widget/GihWyVSN8z" async></script>
-
+<script src="//code.jivosite.com/widget/qjEaKzdJET" async></script>
 
 </head>
 
@@ -88,13 +87,13 @@
         <!-- partial:partials/_sidebar.html -->
         <nav class="sidebar sidebar-offcanvas" id="sidebar">
             <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
-                <a class="sidebar-brand brand-logo" href="index.html">
+                <div class="sidebar-brand brand-logo">
                     <!-- <img src="{{ asset('images/smart-wealth.png') }}" alt="logo" /> -->
                     <h4 style="color: #b01763;">{{strtoupper(config('app.name'))}}</h4>
-                </a>
-                <a class="sidebar-brand brand-logo-mini" href="index.html">
+                </div>
+                <div class="sidebar-brand brand-logo-mini">
                     <img src="{{ asset('assets/images/smart-wealth.png') }}" alt="logo" />
-                </a>
+                </div>
 
             </div>
             <ul class="nav">
@@ -264,9 +263,9 @@
             <!-- partial:partials/_navbar.html -->
             <nav class="navbar p-0 fixed-top d-flex flex-row">
                 <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
-                    <a class="navbar-brand brand-logo-mini" href="index.html">
+                    <div class="navbar-brand brand-logo-mini">
                         <img src="{{ asset('assets/images/logo-mini.svg') }}" alt="logo" />
-                    </a>
+                    </div>
                 </div>
                 <div class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
                     <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -435,7 +434,8 @@
                                     <div class="preview-item-content">
                                         <p class="preview-subject mb-1">Admin Area</p>
                                     </div>
-                                </a> <a class="dropdown-item preview-item" href="/admin/view/kycs">
+                                </a> {{-- Commented out - will be needed later --}}
+                                {{-- <a class="dropdown-item preview-item" href="/admin/view/kycs">
                                     <div class="preview-thumbnail">
                                         <div class="preview-icon bg-dark rounded-circle">
                                             <i class="mdi mdi-settings text-success"></i>
@@ -444,7 +444,7 @@
                                     <div class="preview-item-content">
                                         <p class="preview-subject mb-1">KYC</p>
                                     </div>
-                                </a>
+                                </a> --}}
                                 @endif
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item preview-item" href="javascript:void(0)" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

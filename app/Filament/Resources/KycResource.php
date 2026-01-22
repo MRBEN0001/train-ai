@@ -122,4 +122,10 @@ class KycResource extends Resource
             'edit' => Pages\EditKyc::route('/{record}/edit'),
         ];
     }
+
+    // Commented out - will be needed later
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
 }

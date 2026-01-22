@@ -29,12 +29,28 @@ class PlanResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')->label('title')->required(),
-                Forms\Components\TextInput::make('duration')->label('Number of working days')->required()->placeholder('Enter number of working days')->numeric()->disabled(fn(Component $livewire): bool => $livewire instanceof EditRecord),
-                Forms\Components\TextInput::make('max')->required()->placeholder('E.g Enter 5000 for $5000')->numeric(),
-                Forms\Components\TextInput::make('min')->required()->placeholder('E.g Enter 5000 for $5000')->numeric(),
-                Forms\Components\TextInput::make('percentage_return')->required()->placeholder('E.g Enter 5 for 5%')->numeric(),
-                Forms\Components\TextInput::make('referral_bonus')->required()->placeholder('E.g Enter 5 for 5%')->numeric(),
+                Forms\Components\TextInput::make('name')
+                    ->label('Plan Name')
+                    ->required()
+                    ->helperText('Enter the plan name (e.g., Bronze, Silver, Gold)'),
+                Forms\Components\TextInput::make('min')
+                    ->label('Minimum Investment Amount')
+                    ->required()
+                    ->placeholder('E.g., 1000 for $1000')
+                    ->numeric()
+                    ->helperText('Minimum amount users can invest in this plan'),
+                Forms\Components\TextInput::make('max')
+                    ->label('Maximum Investment Amount')
+                    ->required()
+                    ->placeholder('E.g., 10000 for $10000')
+                    ->numeric()
+                    ->helperText('Maximum amount users can invest in this plan'),
+                Forms\Components\Placeholder::make('return_info')
+                    ->label('Return Information')
+                    ->content('All plans have a flat 1% daily return. Investment period is 30 days. This is automatically calculated by the system.'),
+                Forms\Components\Placeholder::make('referral_info')
+                    ->label('Referral Information')
+                    ->content('Referral bonus is fixed at $1 per referral + 100 AG tokens. This is automatically given when a referred user makes an investment.'),
             ]);
     }
 
@@ -42,12 +58,24 @@ class PlanResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->label('title')->searchable(),
-                Tables\Columns\TextColumn::make('duration'),
-                Tables\Columns\TextColumn::make('max'),
-                Tables\Columns\TextColumn::make('min'),
-                Tables\Columns\TextColumn::make('percentage_return'),
-                Tables\Columns\TextColumn::make('referral_bonus'),
+                Tables\Columns\TextColumn::make('name')
+                    ->label('Plan Name')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('min')
+                    ->label('Min Amount')
+                    ->formatStateUsing(fn ($state) => '$' . number_format($state, 2))
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('max')
+                    ->label('Max Amount')
+                    ->formatStateUsing(fn ($state) => '$' . number_format($state, 2))
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('return_info')
+                    ->label('Daily Return')
+                    ->default('1% (Fixed)'),
+                Tables\Columns\TextColumn::make('referral_info')
+                    ->label('Referral Bonus')
+                    ->default('$1 + 100 AG Tokens'),
             ])
             ->filters([
                 //

@@ -45,7 +45,7 @@ class WithdrawalApproaveMail extends Mailable
     public function content()
     {
         return new Content(
-            markdown: 'emails/withdrawalApproave',
+            view: 'emails.withdrawalApproave',
         );
     }
 

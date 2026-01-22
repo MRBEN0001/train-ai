@@ -21,4 +21,9 @@ class ReferralCommission extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function investment(): BelongsTo
+    {
+        return $this->belongsTo(Investment::class);
+    }
 }

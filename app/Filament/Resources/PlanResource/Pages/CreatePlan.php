@@ -14,4 +14,14 @@ class CreatePlan extends CreateRecord
     {
         return $this->getResource()::getUrl('index');
     }
+
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        // Set default values for fields not in the form
+        $data['duration'] = '30';
+        $data['percentage_return'] = 1;
+        $data['referral_bonus'] = 1;
+
+        return $data;
+    }
 }
