@@ -331,6 +331,14 @@
             .header-nav .navbar-nav {
                 padding-left: 0 !important;
             }
+            
+            /* Move scroll to top button to left side on mobile */
+            @media (max-width: 991px) {
+                button.scroltop {
+                    left: 15px !important;
+                    right: auto !important;
+                }
+            }
         }
     </style>
  
