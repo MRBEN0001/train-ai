@@ -39,34 +39,54 @@ class UserController extends Controller
     public function setUpAccount()
     {
         $companyWallets = CompanyWallet::all();
-
-        return view('user.account.setup')->with('companyWallets', $companyWallets);
+        $user = auth()->user();
+        
+        // Get user's existing coins keyed by company_wallet_id
+        $userCoins = Coin::where('user_id', $user->id)->get()->keyBy('company_wallet_id');
+        
+        return view('user.account.setup', compact('companyWallets', 'userCoins'));
     }
 
     public function store(Request $request)
     {
         DB::transaction(function () use ($request) {
             $user = auth()->user();
-
-            $formRequest[] = $request->all();
-
-            foreach ($formRequest[0] as $key => $value) {
-                if (($key == '_token') || ($value == null)) {
+            
+            $formRequest = $request->all();
+            
+            foreach ($formRequest as $key => $value) {
+                if (($key == '_token') || ($value == null) || ($key == '_method')) {
                     continue;
                 }
-                Coin::create([
-                    'user_id' => $user->id,
-                    'company_wallet_id' => $key,
-                    'wallet_address' => $value,
-                    'balance' => 0.0
+                
+                // Check if Coin record already exists for this wallet
+                $existingCoin = Coin::where('user_id', $user->id)
+                    ->where('company_wallet_id', $key)
+                    ->first();
+                
+                if ($existingCoin) {
+                    // Update existing coin record
+                    $existingCoin->update([
+                        'wallet_address' => $value
+                    ]);
+                } else {
+                    // Create new coin record
+                    Coin::create([
+                        'user_id' => $user->id,
+                        'company_wallet_id' => $key,
+                        'wallet_address' => $value,
+                        'balance' => 0.0
+                    ]);
+                }
+            }
+            
+            // Create account if it doesn't exist
+            if (!$user->account) {
+                Account::create([
+                    'user_id' => $user->id
                 ]);
             }
-
-            Account::create([
-                'user_id' => auth()->user()->id
-            ]);
         });
-
 
         session()->flash('success', 'Account succesfully created');
         return redirect('/dashboard');

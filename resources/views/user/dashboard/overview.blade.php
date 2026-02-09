@@ -1,6 +1,12 @@
 @extends('layouts.dashboard')
 @section('content')
 @include('layouts.includes.account-summary')
+<style>
+.wallet-address {
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+</style>
 <div class="row">
     <div class="col-md-4 grid-margin stretch-card">
         <div class="card">
@@ -51,7 +57,7 @@
                                 <div class="preview-item-content d-sm-flex flex-grow">
                                     <div class="flex-grow">
                                         <h6 class="preview-subject">{{$coin->companyWallet->coin ?? ''}}</h6>
-                                        <p class="text-muted mb-0">{{$coin->wallet_address ?? ''}}</p>
+                                        <p class="text-muted mb-0 wallet-address">{{$coin->wallet_address ?? ''}}</p>
                                     </div>
                                     <div class="mr-auto text-sm-right pt-2 pt-sm-0">
                                         <p class="text-muted">{{$coin->created_at->diffForHumans()}}</p>

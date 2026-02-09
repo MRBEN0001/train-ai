@@ -19,7 +19,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/atlas/images/favicon.png') }}" />
     
     <!-- PAGE TITLE HERE -->
-    <title>Bit-invest Template | Home Page 1</title>
+    <title>{{ config('app.name') }}</title>
     
     <!-- MOBILE SPECIFIC -->
     <meta name="viewport" content="width=device-width, initial-scale=1">

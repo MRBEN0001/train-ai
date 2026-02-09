@@ -41,8 +41,8 @@
                                     <hr class="my-15">
                                     <div class="form-group">
                                         <label class="form-label">New USDT Address (NEAR Chain)</label>
-                                        <input type="text" class="form-control" placeholder="Enter your USDT address on NEAR blockchain"
-                                            name="walletAddress" required>
+                                        <textarea class="form-control" placeholder="Enter your USDT address on NEAR blockchain"
+                                            name="walletAddress" required rows="3"></textarea>
                                     </div>
                                     <div class="row">
 
