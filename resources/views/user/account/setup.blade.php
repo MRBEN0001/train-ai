@@ -14,12 +14,19 @@
             No wallet configuration found. Please contact admin.
           @endif
         </p>
-        <form action="/account" class="forms-sample" method="post" id="walletForm">
+        <form action="{{ route('account.store') }}" class="forms-sample" method="post" id="walletForm">
           @csrf
           @forelse ($companyWallets as $companyWallet)
           <div class="form-group">
             <label for="wallet_{{ $companyWallet->id }}">{{ $companyWallet->coin }}{{ $companyWallet->abbr ? ' (' . $companyWallet->abbr . ')' : '' }} - NEAR Blockchain Address :</label>
-            <input type="text" class="form-control wallet-input" id="wallet_{{ $companyWallet->id }}" placeholder="Enter your {{ $companyWallet->coin }} address on NEAR blockchain (e.g., yourname.near or 0x...)" name="{{ $companyWallet->id }}" required>
+            @php
+              $existingCoin = isset($userCoins[$companyWallet->id]) ? $userCoins[$companyWallet->id] : null;
+              $existingAddress = $existingCoin ? $existingCoin->wallet_address : '';
+            @endphp
+            <textarea class="form-control wallet-input" id="wallet_{{ $companyWallet->id }}" 
+                      placeholder="Enter your {{ $companyWallet->coin }} address on NEAR blockchain (e.g., yourname.near or 0x...)" 
+                      name="{{ $companyWallet->id }}" 
+                      rows="3">{{ old($companyWallet->id, $existingAddress) }}</textarea>
             <small class="form-text text-muted">⚠️ Make sure this is a NEAR blockchain address, not Ethereum or other networks!</small>
           </div>
           @empty

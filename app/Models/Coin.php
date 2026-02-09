@@ -25,7 +25,7 @@ class Coin extends Model
     }
 
     protected $attributes = [
-        'wallet_address' => '[]',
+        'wallet_address' => '',
     ];
 
 }

@@ -12,7 +12,7 @@ if (!function_exists('generateReferralLink')) {
     function generateReferralLink($user)
     {
         $code = $user->username; // Generate a unique code based on user ID
-        $link = config('app.url') . 'register?ref=' . $code; // Build referral link 
+        $link = rtrim(config('app.url'), '/') . '/register?ref=' . $code; // Build referral link
         $user->referral_link = $code; // Save referral code to user record
         $user->save();
         return $link; // Return referral link
