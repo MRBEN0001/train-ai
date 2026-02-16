@@ -18,7 +18,7 @@
           @csrf
           @forelse ($companyWallets as $companyWallet)
           <div class="form-group">
-            <label for="wallet_{{ $companyWallet->id }}">{{ $companyWallet->coin }}{{ $companyWallet->abbr ? ' (' . $companyWallet->abbr . ')' : '' }} - NEAR Blockchain Address :</label>
+            <label for="wallet_{{ $companyWallet->id }}">{{ $companyWallet->coin }}{{ $companyWallet->abbr ? ' (' . $companyWallet->abbr . ')' : '' }} - NEAR Blockchain Address:</label>
             @php
               $existingCoin = isset($userCoins[$companyWallet->id]) ? $userCoins[$companyWallet->id] : null;
               $existingAddress = $existingCoin ? $existingCoin->wallet_address : '';
