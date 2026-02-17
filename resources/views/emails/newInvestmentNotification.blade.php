@@ -152,7 +152,7 @@
 
                     <tr>
                         <td bgcolor="#ffffff" align="left" style="padding: 0px 30px 20px 30px; color: #666666; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 400; line-height: 25px;">
-                            <p style="margin: 0;">Kindly verify this investment and approave.
+                            <p style="margin: 0;">Kindly verify this investment and approve.
                             </p>
                         </td>
                     </tr>
