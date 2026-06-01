@@ -12,9 +12,8 @@
                         <thead>
                             <tr>
                                 <th> S/N </th>
-                                <th> Wallet </th>
                                 <th> Amount </th>
-                                <th> Hash </th>
+                                <th> Receipt </th>
                                 <th> Date </th>
                                 <th> Payment Status </th>
                             </tr>
@@ -26,9 +25,14 @@
                                     <!-- <img src="assets/images/faces/face1.jpg" alt="image" /> -->
                                     <span class="pl-2">{{$index}}</span>
                                 </td>
-                                <td> {{$deposit->companyWallet->coin}} </td>
                                 <td> {{config('app.currency').number_format($deposit->amount)}} </td>
-                                <td> {{$deposit->reference}} </td>
+                                <td>
+                                    @if($deposit->payment_receipt)
+                                    <a href="{{ asset('storage/' . $deposit->payment_receipt) }}" target="_blank">View Receipt</a>
+                                    @else
+                                    N/A
+                                    @endif
+                                </td>
                                 <td> {{$deposit->created_at->diffForHumans()}} </td>
                                 <td>
                                     @if($deposit->status == 'approved')

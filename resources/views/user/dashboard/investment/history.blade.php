@@ -12,10 +12,10 @@
                         <thead>
                             <tr>
                                 <th> S/N </th>
-                                <th> Wallet </th>
-                                <th> Plan </th>
+                                <th> Account </th>
+                                <th> AI Package </th>
                                 <th> Amount </th>
-                                <th> ROI </th>
+                                <th> Daily Payout </th>
                                 <th>Hash</th>
                                 <th> Start Date </th>
                                 <th>Next Payment</th>
@@ -33,7 +33,12 @@
                                     <span class="pl-2">{{$index}}</span>
                                 </td>
                                 <td> {{$investment->companyWallet->coin}} </td>
-                                <td> {{$investment->plan->name ?? ''}} </td>
+                                <td>
+                                    @if($investment->plan?->plan_image)
+                                        <img src="{{ route('plans.image', $investment->plan) }}" alt="{{ $investment->plan->name }} AI Package" style="width: 32px; height: 32px; object-fit: cover; border-radius: 8px; margin-right: 8px;">
+                                    @endif
+                                    {{$investment->plan->name ?? ''}}
+                                </td>
                                 <td> {{config('app.currency').number_format($investment->amount)}} </td>
                                 <td> {{$investment->roi}} </td>
                                 <td> {{$investment->reference}} </td>

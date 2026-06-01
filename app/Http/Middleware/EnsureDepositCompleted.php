@@ -16,12 +16,6 @@ class EnsureDepositCompleted
      */
     public function handle(Request $request, Closure $next)
     {
-        $deposit = me()->deposits->whereNull('reference')->first();
-
-        if ($deposit) {
-            session(['message' => 'You have a pending deposit to complete']);
-            return redirect('deposit/reference');
-        }
         return $next($request);
     }
 }

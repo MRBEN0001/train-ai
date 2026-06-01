@@ -12,6 +12,7 @@ class Plan extends Model
 
     protected $fillable = [
         'name',
+        'plan_image',
         'plan',
         'max',
         'min',
@@ -22,8 +23,8 @@ class Plan extends Model
 
     protected $attributes = [
         'duration' => '30',
-        'percentage_return' => 1,
-        'referral_bonus' => 1,
+        'percentage_return' => 50,
+        'referral_bonus' => 20,
     ];
 
     public function investments(): HasMany

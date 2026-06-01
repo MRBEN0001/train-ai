@@ -23,8 +23,11 @@ class UserService
 
     public function updateAccount($request, $id)
     {
-        Coin::where('user_id', auth()->user()->id)->where('company_wallet_id', $request->coin)->update([
-            'wallet_address' => $request->walletAddress
+        Coin::where('user_id', auth()->user()->id)->update([
+            'wallet_address' => $request->account_number,
+            'bank_name' => $request->bank_name,
+            'account_name' => $request->account_name,
+            'account_number' => $request->account_number,
         ]);
         return true;
     }

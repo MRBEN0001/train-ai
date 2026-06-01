@@ -52,7 +52,7 @@
                     <li class="treeview">
                         <a href="#">
                             <i data-feather="pie-chart"></i>
-                            <span>Manage Investment</span>
+                            <span>Manage AI</span>
                             <span class="pull-right-container">
                                 <i class="fa fa-angle-right pull-right"></i>
                             </span>
@@ -60,7 +60,7 @@
                         <ul class="treeview-menu">
                             <li><a href="/investments"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>History
                                 </a></li>
-                            <li><a href="/invest"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>Invest
+                            <li><a href="/invest"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>Buy Ai
                                 </a></li>
 
                         </ul>
@@ -129,11 +129,11 @@
                 <div class="sidebar-widgets">
                     <div class="mx-25 mb-30 p-30 text-center bg-primary-light rounded5">
                         <img src="{{ asset('/images/trophy.png') }}" alt="">
-                        <h4 class="my-3 fw-500 text-uppercase text-primary">Start Investment</h4>
+                        <h4 class="my-3 fw-500 text-uppercase text-primary">Buy Ai</h4>
                         <span class="fs-12 d-block mb-3 text-black-50">The journey of a large portfolio begins with a
-                            good investment</span>
-                        <a href="/invest" type="button" class="waves-effect waves-white text-white btn btn-sm btn-theme mb-5" style="color:white">Invest
-                            Now</a>
+                            good AI package</span>
+                        <a href="/invest" type="button" class="waves-effect waves-white text-white btn btn-sm btn-theme mb-5" style="color:white">Buy
+                            Ai</a>
                     </div>
                     {{-- <div class="copyright text-center m-25">
                         <p><strong class="d-block">Crypto Admin Dashboard</strong> © 2022 All Rights Reserved

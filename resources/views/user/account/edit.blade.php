@@ -32,34 +32,30 @@
                                 <h4 class="box-title">Edit Account</h4>
                             </div>
 
-                            <form class="form" action="/accounts/{{ auth()->user()->id }}/update" method="update">
+                            <form class="form" action="/accounts/{{ auth()->user()->id }}/update" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="box-body">
-                                    <h5 class="box-title text-info mb-0 mt-20"><span>Update your USDT wallet address on NEAR blockchain</span>
+                                    @php
+                                        $existingCoin = $coins->first();
+                                    @endphp
+                                    <h5 class="box-title text-info mb-0 mt-20"><span>Update your bank details</span>
                                     </h5>
                                     <hr class="my-15">
                                     <div class="form-group">
-                                        <label class="form-label">New USDT Address (NEAR Chain)</label>
-                                        <textarea class="form-control" placeholder="Enter your USDT address on NEAR blockchain"
-                                            name="walletAddress" required rows="3"></textarea>
+                                        <label class="form-label">Bank Name</label>
+                                        <input type="text" class="form-control" placeholder="Enter bank name"
+                                            name="bank_name" value="{{ old('bank_name', $existingCoin?->bank_name) }}" required>
                                     </div>
-                                    <div class="row">
-
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label">Select Coin (USDT on NEAR)</label>
-                                                <select class="form-select" name="coin" required>
-
-                                                    @forelse ($coins as $coin)
-                                                        <option value="{{ $coin->companyWallet->id }}">
-                                                            {{ $coin->companyWallet->coin }} (NEAR Chain)</option>
-                                                    @empty
-                                                        <h4>Please set up your USDT wallet address first</h4>
-                                                    @endforelse
-                                                </select>
-                                            </div>
-                                        </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Account Name</label>
+                                        <input type="text" class="form-control" placeholder="Enter account name"
+                                            name="account_name" value="{{ old('account_name', $existingCoin?->account_name) }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Account Number</label>
+                                        <input type="text" class="form-control" placeholder="Enter account number"
+                                            name="account_number" value="{{ old('account_number', $existingCoin?->account_number) }}" required>
                                     </div>
 
                                 </div>

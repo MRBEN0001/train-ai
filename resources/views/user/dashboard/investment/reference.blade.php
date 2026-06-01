@@ -38,22 +38,25 @@
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="callout" style="background-color: #DB2F69;">
-                                            <h4>Investment Request Recieved!</h4>
-                                            <h5>We could not debit your {{ $newInvestment->companyWallet->coin }} wallet due to insufficent fund <span style="font-size: 24px;">😔</span></h5>
-                                            <p class="text-white">Follow the steps below to complete and activate your investment<br> 1.
-                                                copy the <strong>{{ $newInvestment->companyWallet->coin }} </strong>wallet address below
-                                                and deposit the sum of <strong>${{ $newInvestment->amount ?? '' }}</strong>
-                                                <br>2. After deposit, copy transaction referrence and
-                                                enter in the input box below. <br> 3. Submit the transaction hash <br> <strong>You will be notified once your investment is activated</strong>
+                                            <h4>AI Package Payment Required!</h4>
+                                            <h5>We could not debit your balance due to insufficient funds.</h5>
+                                            <p class="text-white">Follow the steps below to complete and activate your AI package<br> 1.
+                                                Pay the sum of <strong>{{ config('app.currency') }}{{ $newInvestment->amount ?? '' }}</strong>
+                                                into the company account below.
+                                                <br>2. After payment, copy your transaction reference and
+                                                enter it in the input box below. <br> 3. Submit the transaction reference <br> <strong>You will be notified once your AI package is activated</strong>
                                             </p>
-                                            <span class="badge badge-lg btn-theme" style="background-color: #0C1A32;">{{ $walletAddress ?? '' }}</span>
+                                            <span class="badge badge-lg btn-theme d-inline-block text-wrap text-break text-left" style="background-color: #0C1A32;">
+                                                Bank Name: {{ $newInvestment->companyWallet->bank_name ?? 'N/A' }}<br>
+                                                Account Name: {{ $newInvestment->companyWallet->account_name ?? 'N/A' }}<br>
+                                                Account Number: {{ $newInvestment->companyWallet->account_number ?? $walletAddress ?? 'N/A' }}
+                                            </span>
                                         </div>
                                     </div>
 
                                 </div>
                                 <hr class="my-15">
                                 <div class="form-group">
-                                    {{-- <label class="form-label">{{ $walletAddress ?? '' }}</label> --}}
                                     <input type="text" class="form-control" placeholder="Enter your transaction reference" name="transactionReference">
                                 </div>
 
@@ -72,7 +75,7 @@
                         </form>
                         <!-- Button trigger modal -->
                         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                            Cancel Investment
+                            Cancel AI Package
                         </button>
 
                         <!-- Modal -->
@@ -80,11 +83,11 @@
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h5 class="modal-title" id="exampleModalLabel">Cancel Investment Modal</h5>
+                                        <h5 class="modal-title" id="exampleModalLabel">Cancel AI Package</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        Are you sure you want to cancel this investment
+                                        Are you sure you want to cancel this AI package?
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

@@ -347,6 +347,21 @@
 <body id="bg">
 
     
+<!-- LOADING AREA START ===== -->
+<div class="loading-area">
+    <div class="loading-box"></div>
+    <div class="loading-pic">
+        <div class="cssload-container">
+            <div class="cssload-dot site-bg-primary"></div>
+            <div class="step" id="cssload-s1"></div>
+            <div class="step" id="cssload-s2"></div>
+            <div class="step" id="cssload-s3"></div>
+        </div>
+    </div>
+</div>
+<!-- LOADING AREA  END ====== -->
+
+    
  
 	<div class="page-wraper"> 
        	
@@ -470,7 +485,7 @@
                                     </li>
                                     
                                     <li class="{{ request()->routeIs('plan') ? 'active' : '' }}">
-                                        <a href="{{ route('plan') }}">Investment Plans<i class=""></i></a>
+                                        <a href="{{ route('plan') }}">AI Packages<i class=""></i></a>
                                         {{-- <ul class="sub-menu">
                                             <li>
                                                 <a href="javascript:;">Header</a>
@@ -493,16 +508,9 @@
                                         </ul> --}}
                                     </li>
                                 
-                                    <li>
+                                    {{-- <li>
                                         <a href="javascript:;" onclick="showAgTokenModal()">AG Token<i class=""></i></a>
-                                        {{-- <ul class="sub-menu">
-                                            <li><a href="product.html">Product</a></li>
-                                            <li><a href="product-detail.html">Product Detail</a></li>
-                                            <li><a href="shopping-cart.html">Shopping cart</a></li>
-                                            <li><a href="wish-list.html">Wishlist</a></li>
-                                            <li><a href="checkout.html">Checkout</a></li>
-                                        </ul> --}}
-                                    </li>
+                                    </li> --}}
                                     
                                     {{-- <li class="submenu-direction">
                                         <a href="javascript:;">Blog<i class="fa fa-chevron-down"></i></a>
@@ -633,7 +641,7 @@
                                                     </div>
                                                     <div class="nav-cart-item-desc">
                                                         <a href="#">Product Three</a>
-                                                        <span class="nav-cart-item-price"><strong>2</strong> x $19.99</span>
+                                                        <span class="nav-cart-item-price"><strong>2</strong> x {{ config('app.currency') }}19.99</span>
                                                         <a href="#" class="nav-cart-item-quantity">x</a>
                                                     </div>
                                                 </div>
@@ -643,14 +651,14 @@
                                                     </div>
                                                     <div class="nav-cart-item-desc">
                                                         <a href="#">Product Four</a>
-                                                        <span class="nav-cart-item-price"><strong>1</strong> x $24.99</span>
+                                                        <span class="nav-cart-item-price"><strong>1</strong> x {{ config('app.currency') }}24.99</span>
                                                         <a href="#" class="nav-cart-item-quantity">x</a>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="nav-cart-title p-tb10 p-lr15 clearfix">
                                                 <h4  class="pull-left m-a0">Subtotal:</h4>
-                                                <h5 class="pull-right m-a0">$114.95</h5>
+                                                <h5 class="pull-right m-a0">{{ config('app.currency') }}114.95</h5>
                                             </div>
                                             <div class="nav-cart-action p-a15 clearfix">
                                                 <button class="site-button  btn-block m-b15 " type="button">View Cart</button>
@@ -707,8 +715,7 @@
                                 <div class="logo-footer clearfix p-b15">
                                     <a href="{{ url('/') }}"><img src="{{ asset('assets/atlas/images/logo-1.png') }}" width="230" height="67" alt=""/></a>
                                 </div>
-                                <p>{{ config('app.name') }} is a leading cryptocurrency investment platform dedicated to providing secure and profitable investment opportunities.
-                                     We offer guaranteed daily returns, transparent processes, and innovative features like our native AG Token rewards system. Our mission is to empower investors with the tools and knowledge needed to succeed in the digital asset market while maintaining the highest standards of security and customer service.                                   
+                                <p>{{ config('app.name') }} is  an AI train-to-earn platform dedicated to providing transparent AI package investment opportunities for users seeking daily earning potential.                                
                                 </p>  
                             </div>
                         </div> 
@@ -718,8 +725,8 @@
                                 <h4 class="widget-title text-white">Useful links</h4>
                                 <ul>
                                     <li><a href="javascript:;">About Us</a></li>
-                                    <li><a href="javascript:;">Investment Plans</a></li>
-                                    <li><a href="javascript:;" onclick="showAgTokenModal()">AG Token</a></li>
+                                    <li><a href="javascript:;">AI Packages</a></li>
+                                    {{-- <li><a href="javascript:;" onclick="showAgTokenModal()">AG Token</a></li> --}}
                                 </ul>
                             </div>
                         </div>
@@ -929,20 +936,6 @@
     </div>
  
 
-<!-- LOADING AREA START ===== -->
-<div class="loading-area">
-    <div class="loading-box"></div>
-    <div class="loading-pic">
-        <div class="cssload-container">
-            <div class="cssload-dot site-bg-primary"></div>
-            <div class="step" id="cssload-s1"></div>
-            <div class="step" id="cssload-s2"></div>
-            <div class="step" id="cssload-s3"></div>
-        </div>
-    </div>
-</div>
-<!-- LOADING AREA  END ====== -->
-
 
 <!-- JAVASCRIPT  FILES ========================================= --> 
 <script src="{{ asset('assets/atlas/js/jquery-3.7.0.min.js') }}"></script><!-- JQUERY.MIN JS -->
@@ -985,18 +978,21 @@
 <!-- Investment Calculator Script -->
 <script>
 	jQuery(document).ready(function($) {
+        var currency = @json(config('app.currency'));
+
 		function calculateReturns() {
 			var investmentAmount = parseFloat($('#investment-amount').val()) || 0;
-			var dailyReturnRate = 0.01; // 1% daily
 			var days = 30;
 			
-			var dailyReturn = investmentAmount * dailyReturnRate;
-			var totalReturn = dailyReturn * days;
-			var totalAmount = investmentAmount + totalReturn;
+			var totalAmount = investmentAmount * 1.5;
+			var totalReturn = totalAmount - investmentAmount;
+			var dailyReturn = totalAmount / days;
+			var weeklyReturn = dailyReturn * 7;
 			
-			$('#daily-return').val('$' + dailyReturn.toFixed(2));
-			$('#total-return').val('$' + totalReturn.toFixed(2));
-			$('#total-amount').val('$' + totalAmount.toFixed(2));
+			$('#daily-return').val(currency + dailyReturn.toFixed(2));
+			$('#weekly-return').val(currency + weeklyReturn.toFixed(2));
+			$('#total-return').val(currency + totalReturn.toFixed(2));
+			$('#total-amount').val(currency + totalAmount.toFixed(2));
 		}
 		
 		$('#investment-amount').on('input', function() {

@@ -29,7 +29,9 @@ class CoinResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('wallet_address')->required(),
+                Forms\Components\TextInput::make('bank_name')->required(),
+                Forms\Components\TextInput::make('account_name')->required(),
+                Forms\Components\TextInput::make('account_number')->required(),
             ]);
     }
 
@@ -39,7 +41,9 @@ class CoinResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('user.name')->searchable(),
                 Tables\Columns\TextColumn::make('companyWallet.coin')->searchable(),
-                Tables\Columns\TextColumn::make('wallet_address'),
+                Tables\Columns\TextColumn::make('bank_name')->searchable(),
+                Tables\Columns\TextColumn::make('account_name')->searchable(),
+                Tables\Columns\TextColumn::make('account_number')->searchable(),
                 Tables\Columns\TextColumn::make('balance'),
             ])
             ->filters([

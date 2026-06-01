@@ -7,7 +7,7 @@
         <div class="card">
 
             <div class="card-body">
-            <h4 class="card-title">Investment form</h4>
+            <h4 class="card-title">Buy AI Package</h4>
 
             @include('layouts.includes.alert')
                 <form action="/invest" class="forms-sample" method="post">
@@ -19,11 +19,13 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="col-sm-3 col-form-label" for="category">Category</label>
+                        <label class="col-sm-3 col-form-label" for="category">AI Package</label>
                         <div class="col-sm-9">
                             <select class="form-control" id="category" name="plan" required>
                                 @forelse ($investmentPlans as $investmentPlan)
-                                <option value="{{ $investmentPlan->id }}"> {{$investmentPlan->name}}</option>
+                                <option value="{{ $investmentPlan->id }}">
+                                    {{$investmentPlan->name}} - Min: {{ config('app.currency') }}{{ number_format($investmentPlan->min, 2) }} / Max: {{ config('app.currency') }}{{ number_format($investmentPlan->max, 2) }}
+                                </option>
                                 @empty
                                 <h4>Contact Admin</h4>
                                 @endforelse
@@ -31,23 +33,23 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="col-sm-3 col-form-label" for="category">Select Coin (USDT on NEAR)</label>
+                        <label class="col-sm-3 col-form-label" for="category">Select Account</label>
 
                         <div class="col-sm-9">
                             <select class="form-control" id="category" name="coin" required>
                                 @forelse ($coins as $coin)
                                 <option value="{{ $coin->companyWallet->id }}">
-                                    {{ $coin->companyWallet->coin }} (NEAR Chain)
+                                    {{ $coin->companyWallet->coin }}
                                 </option>
                                 @empty
-                                <h4>Please set up your USDT wallet address first</h4>
+                                <h4>Please set up your bank details first</h4>
                                 @endforelse
                             </select>
                         </div>
                     </div>
                     <div class="form-group">
                         <div class="col-sm-9">
-                            <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                            <button type="submit" class="btn btn-primary mr-2">Buy Ai</button>
                         </div>
                     </div>
                 </form>

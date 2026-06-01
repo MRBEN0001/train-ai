@@ -36,6 +36,9 @@ class EditWithdrawal extends EditRecord
                             'amount' => $this->record->amount,
                             'net_amount' => $this->record->net_amount,
                             'fee' => $this->record->fee,
+                            'bank_name' => $selectedCoin ? $selectedCoin->bank_name : 'N/A',
+                            'account_name' => $selectedCoin ? $selectedCoin->account_name : 'N/A',
+                            'account_number' => $selectedCoin ? $selectedCoin->account_number : 'N/A',
                             'wallet_address' => $selectedCoin ? $selectedCoin->wallet_address : 'N/A',
                             'coin' => $coinName ? $coinName->coin : 'N/A'
                         ]));

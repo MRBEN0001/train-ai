@@ -76,7 +76,7 @@ class InvestmentController extends Controller
             return redirect()->route('investments');
         }
         if (!$investment['success']) {
-            session()->flash('danger', $investment['message'] ?? "Amount for the selected plan must not be more than $" . $this->maxInvestmentAmount($request->plan) . " or less than $" . $this->minInvestmentAmount($request->plan));
+            session()->flash('danger', $investment['message'] ?? "Amount for the selected plan must not be more than " . config('app.currency') . $this->maxInvestmentAmount($request->plan) . " or less than " . config('app.currency') . $this->minInvestmentAmount($request->plan));
             return redirect('/invest');
         }
     }

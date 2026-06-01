@@ -104,7 +104,7 @@
                                     border-width:0px;">
                                     
                                     <div style="font-family: 'Poppins', sans-serif; text-transform:uppercase;">
-                                    	<span class="text-white" style="padding-right:10px;">Earn</span><span class="site-text-primary">1% Daily</span>
+                                    	<span class="text-white" style="padding-right:10px;">Earn</span><span class="site-text-primary">50% ROI</span>
                                     </div>
                                     
                                     </div>
@@ -169,7 +169,7 @@
                                     font-weight: 500; 
                                     color:#fff;
                                     border-width:0px;">
-                                    <span style=" font-family: 'Poppins', sans-serif;">Join thousands of satisfied investors earning consistent daily returns with {{ config('app.name') }}'s secure cryptocurrency investment platform.</span>
+                                    <span style=" font-family: 'Poppins', sans-serif;">Join thousands of satisfied investors earning consistent daily returns with {{ config('app.name') }}'s secure  investment platform.</span>
                                     </div>
                                 
                                     <!-- LAYER NR. 6 [ for see all service botton ] -->
@@ -430,8 +430,8 @@
                                     font-weight: 500; 
                                     color:#fff;
                                     border-width:0px;">
-                                    <span style="font-family: 'Poppins', sans-serif;">Choose from multiple investment plans. 
-                                        All plans offer 1% daily returns for 30 days with flexible investment amounts to suit your needs.</span>
+                                    <span style="font-family: 'Poppins', sans-serif;">Choose from multiple AI packages. 
+                                        All packages offer 50% ROI over 30 days with flexible investment amounts to suit your needs.</span>
                                     </div>
                                 
                                     <!-- LAYER NR. 6 [ for see all service botton ] -->
@@ -599,7 +599,7 @@
                                                                                                    
                                   </li>
 
-                                    <!-- SLIDE  3 -->
+                                    {{-- <!-- SLIDE  3 -->
                                     <li data-index="rs-1002" data-transition="slidingoverlayhorizontal" data-slotamount="default" data-hideafterloop="0" data-hideslideonmobile="off"  data-easein="default" data-easeout="default" data-masterspeed="default"  data-thumb="{{ asset('assets/atlas/images/main-slider/slider2/slide1.jpg') }}"  data-rotate="0"  data-saveperformance="off"  data-title="Slide" data-param1="" data-param2="" data-param3="" data-param4="" data-param5="" data-param6="" data-param7="" data-param8="" data-param9="" data-param10="" data-description="">
                                     <!-- MAIN IMAGE -->
                                     <img src="{{ asset('assets/atlas/images/main-slider/slider2/slide1.jpg') }}"  alt=""  data-bgposition="center bottom" data-bgfit="cover" data-bgrepeat="no-repeat" class="rev-slidebg" data-no-retina/>
@@ -756,7 +756,7 @@
                                     font-weight: 500; 
                                     color:#fff;
                                     border-width:0px;">
-                                    <span style="font-family: 'Poppins', sans-serif;">Earn bonus AG Tokens with our referral program. Get $1 plus 100 AG Tokens for every successful referral. Build your portfolio while helping others grow theirs.</span>
+                                    <span style="font-family: 'Poppins', sans-serif;">Earn 20% referral commission whenever someone you referred buys an AI package. Referrals show first, then commission is paid after their purchase.</span>
                                     </div>
                                 
                                     <!-- LAYER NR. 6 [ for see all service botton ] -->
@@ -841,7 +841,7 @@
                                     ]'
                                     
                                     style="z-index: 13;">
-                                    <img src="{{ asset('assets/atlas/images/main-slider/slider2/agent.png') }}" alt="">
+                                    <img src="{{ asset('assets/atlas/images/main-slider/slider2/agent.jpeg') }}" alt="">
                                     </div>  
                                                                      
                                     <!-- LAYER NR. 10 [ for more detail botton ] -->
@@ -867,9 +867,9 @@
                                     
                                                                   
                                     style="z-index: 13;">
-                                    <img src="{{ asset('assets/atlas/images/main-slider/slider2/plant.png') }}" alt="">
+                                    <img src="{{ asset('assets/atlas/images/main-slider/slider2/plant.') }}" alt="">
                                     </div> 
-                                  </li>
+                                  </li> --}}
                                                                  
                                 </ul>
                                 	
@@ -884,57 +884,7 @@
             <!-- MARQUEE SCROLL -->  
             
             <!-- TradingView Widget BEGIN -->
-<div class="tradingview-widget-container">
-    <div class="tradingview-widget-container__widget"></div>
-    <div class="tradingview-widget-copyright"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-    "symbols": [
-      {
-        "proName": "BITSTAMP:BTCUSD",
-        "title": "Bitcoin"
-      },
-      {
-        "proName": "BITSTAMP:ETHUSD",
-        "title": "Ethereum"
-      },
-      {
-        "description": "Bitcoin Cash",
-        "proName": "PEPPERSTONE:BCHUSD"
-      },
-      {
-        "description": "Solana",
-        "proName": "BINANCE:SOLUSDT"
-      },
-      {
-        "description": "Binance Coin",
-        "proName": "BINANCE:BNBUSDT"
-      },
-      {
-        "description": "Ripple",
-        "proName": "BINANCE:XRPUSDT"
-      },
-      {
-        "description": "Doge Coin",
-        "proName": "BINANCE:DOGEUSDT"
-      },
-      {
-        "description": "Trump Coin",
-        "proName": "KCEX:TRUMPUSDT"
-      },
-      {
-        "description": "Sui Coin",
-        "proName": "COINBASE:SUIUSD"
-      }
-    ],
-    "showSymbolLogo": true,
-    "isTransparent": false,
-    "displayMode": "adaptive",
-    "colorTheme": "dark",
-    "locale": "en"
-  }
-    </script>
-  </div>
+
   <!-- TradingView Widget END -->
            <!-- MARQUEE SCROLL SECTION  END --> 
 
@@ -949,8 +899,10 @@
                                 <div class="row call-to-action-wrap">
                                     <div class="col-lg-9 col-md-12">
                                         <div class="call-to-action-left ">
-                                            <h4 class="text-uppercase m-b10 font-weight-600">Secure Crypto Investment Platform with Guaranteed Daily Returns</h4>
-                                            <p>Join {{ config('app.name') }} and start earning 1% daily returns on your cryptocurrency investments. Our transparent investment plans offer secure, reliable returns with  our native AG Token rewards.</p>
+                                            <h4 class="text-uppercase m-b10 font-weight-600">
+                                                AI Train-To-Earn Platform With Guaranteed Returns</h4>
+                                            <p>Join {{ config('app.name') }} and earn from AI packages with 50% ROI over 30 days. Your capital plus 
+                                                ROI drops into your account balance daily.</p>
                                         </div>
                                     </div>
                                     
@@ -983,17 +935,18 @@
                                 <!-- TITLE START -->
                                 <div class="section-head text-left">
                                     <span class="wt-title-subline font-16 text-gray-dark m-b15">About {{ config('app.name') }}</span>
-                                    <h2 class="text-uppercase">Your Trusted Crypto Investment Partner</h2>
+                                    <h2 class="text-uppercase">Your Trusted AI Train-To-Earn Partner</h2>
                                     <div class="wt-separator-outer"><div class="wt-separator site-bg-primary"></div></div>
                                 </div>
                                 <!-- TITLE END -->
                                 <div class="section-content m-b60">
                                     <div class="wt-box">
                                         <p>
-                                            <strong>{{ config('app.name') }} is a leading cryptocurrency investment platform that offers secure, transparent, and profitable investment opportunities for individuals seeking to grow their digital assets.
+                                            <strong>{{ config('app.name') }} is an AI train-to-earn platform that offers transparent AI package investments for individuals seeking 
+                                                daily earning opportunities.
                                             </strong>
                                         </p>
-                                        <p>We provide multiple investment plans with guaranteed 1% daily returns over a 30-day period. As a bonus, investors receive our native AG Tokens ({{ config('app.name') }} Token) which provide additional value and benefits within our ecosystem. Our secure platform ensures your investments are protected with advanced security measures and transparent transaction processes.</p>
+                                        <p>We provide multiple AI packages with guaranteed 50% ROI over a 30-day period. Capital plus ROI is divided into daily payouts.</p>
                                         <a href="{{ route('register') }}" class="site-button text-uppercase m-r15">Get Started</a>
                                         <a href="/about" class="site-button-secondry text-uppercase">Learn More</a>
                                     </div>
@@ -1015,7 +968,7 @@
                         <div class="wt-separator-outer">
                             <div class="wt-separator site-bg-primary"></div>
                         </div>
-                        <p>{{ config('app.name') }} offers a comprehensive cryptocurrency investment platform with guaranteed returns, multiple investment plans, and exclusive benefits for our community members.</p>
+                                        <p>{{ config('app.name') }} offers a comprehensive AI train-to-earn platform with guaranteed returns, multiple AI packages, and exclusive benefits for our community members.</p>
                     </div>
                     <!-- TITLE END-->
                     <div class="section-content">
@@ -1028,8 +981,8 @@
                                         <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-29.png') }}" alt=""></a>
                                     </div>
                                     <div class="icon-content">
-                                        <h4 class="wt-tilte text-uppercase font-weight-500">Guaranteed Daily Returns</h4>
-                                        <p>Earn consistent 1% daily returns on your investments. Our transparent system ensures you receive your returns automatically every day for 30 days.</p>
+                                        <h4 class="wt-tilte text-uppercase font-weight-500">Guaranteed Daily Payouts</h4>
+                                        <p>Earn daily balance drops from your AI package. As you train your AI model daily, you will earn ROI automatically across 30 days.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1040,8 +993,8 @@
                                         <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-28.png') }}" alt=""></a>
                                     </div>
                                     <div class="icon-content ">
-                                        <h4 class="wt-tilte text-uppercase font-weight-500">Multiple Investment Plans</h4>
-                                        <p>Choose from our plans with flexible investment amounts. Each plan offers the same 1% daily return rate with different minimum and maximum investment limits.</p>
+                                        <h4 class="wt-tilte text-uppercase font-weight-500">Multiple AI Packages</h4>
+                                        <p>Choose from our AI packages with flexible investment amounts. Each Ai offers the same 50% ROI over 30 days with different minimum and maximum investment limits.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1064,13 +1017,13 @@
                                         <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-19.png') }}" alt=""></a>
                                     </div>
                                     <div class="icon-content">
-                                        <h4 class="wt-tilte text-uppercase font-weight-500">AG Token Rewards</h4>
-                                        <p>Earn our native AG Tokens ({{ config('app.name') }} Token) as part of our referral program. Receive $1 plus 100 AG Tokens for every successful referral you bring to the platform.</p>
+                                        <h4 class="wt-tilte text-uppercase font-weight-500">Referral Rewards</h4>
+                                        <p>Earn 20% of every Ai bought by users you refer. The bonus is credited after the referred user completes an Ai purchase.</p>
                                     </div>
                                 </div>
                             </div>
                             <!-- COLUMNS 5 -->
-                            <div class="col-lg-4 col-md-6 m-b30 animate_line">
+                            {{-- <div class="col-lg-4 col-md-6 m-b30 animate_line">
                                 <div class="wt-icon-box-wraper  p-a30 center bg-white m-a5">
                                     <div class="icon-lg site-text-primary m-b20">
                                         <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-12.png') }}" alt=""></a>
@@ -1082,7 +1035,7 @@
                                         </p>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <!-- COLUMNS 6 -->
                             <div class="col-lg-4 col-md-6 m-b30 animate_line">
                                 <div class="wt-icon-box-wraper  p-a30 center bg-white m-a5">
@@ -1120,14 +1073,15 @@
                             <div class="awesome-counter text-right text-white">
                                 <h3 class="font-24">{{ config('app.name') }}</h3>
                                 <h2 class="font-60 font-weight-600"><span class="site-text-primary"> INVESTMENT STATISTICS</span></h2>
-                                <p>{{ config('app.name') }} has established itself as a trusted name in cryptocurrency investments. Our platform combines cutting-edge technology with proven investment strategies to deliver consistent returns to our growing community of investors worldwide.</p>
+                                <p>{{ config('app.name') }} has established itself as a trusted name in Ai industry. 
+                                    </p>
                                 
                             </div>
                             <div class="row">
                                 <div class="col-md-4 col-sm-4">
                                     <div class="status-marks  text-white m-tb10">
                                         <div class="status-value text-right">
-                                            <span class="counter">1150</span>
+                                            <span class="counter">52223</span>
                                             <i class="fa fa-building font-26 m-l15"></i>
                                         </div>
                                         <h6 class="text-uppercase text-right">ACTIVE INVESTMENTS</h6>
@@ -1136,7 +1090,7 @@
                                 <div class="col-md-4 col-sm-4">
                                     <div class="status-marks  text-white m-tb10">
                                         <div class="status-value text-right">
-                                            <span class="counter">5223</span>
+                                            <span class="counter">52223</span>
                                             <i class="fa fa-users font-26 m-l15"></i>
                                         </div>
                                         <h6 class="text-uppercase text-white text-right">SATISFIED INVESTORS</h6>
@@ -1148,7 +1102,7 @@
                                             <span class="counter">4522</span>
                                             <i class="fa fa-user-plus font-26 m-l15"></i>
                                         </div>
-                                        <h6 class="text-uppercase text-white text-right">AG TOKENS DISTRIBUTED</h6>
+                                        <h6 class="text-uppercase text-white text-right">Trained AI Models</h6>
                                     </div>
                                 </div>
                             </div>
@@ -1166,7 +1120,7 @@
                     	<span class="wt-title-subline font-16 text-gray-dark m-b15">Simple Investment Process</span>
                         <h2 class="text-uppercase">How It Works</h2>
                         <div class="wt-separator-outer"><div class="wt-separator site-bg-primary"></div></div>
-                        <p>Getting started with {{ config('app.name') }} is simple and straightforward. Follow these three easy steps to begin earning daily returns on your cryptocurrency investments.</p>
+                        <p>Getting started with {{ config('app.name') }} is simple and straightforward. Follow these easy steps to begin earning daily.</p>
                     </div>
                     <!-- TITLE END-->
                     <div class="section-content">
@@ -1181,7 +1135,7 @@
                                     <div class="icon-content">
                                     	<div class="step-number">1</div>
                                         <h4 class="wt-tilte text-uppercase font-weight-500">Create Your Account</h4>
-                                        <p>Sign up for free and create your {{ config('app.name') }} account. Complete the registration process and fund your wallet to get started with secure cryptocurrency investments.</p>
+                                        <p>Sign up for free and create your {{ config('app.name') }} account. Complete the registration process and fund your account to get started.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1193,8 +1147,8 @@
                                     </div>
                                     <div class="icon-content text-white">
                                     	<div class="step-number active">2</div>
-                                        <h4 class="wt-tilte text-uppercase font-weight-500">Choose Your Plan</h4>
-                                        <p>Select from our investment plans and invest, then start earning 1% daily returns immediately.</p>
+                                        <h4 class="wt-tilte text-uppercase font-weight-500">Buy and Train your Ai</h4>
+                                        <p>Select from our AI packages and buy, then train your Ai daily.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1207,7 +1161,7 @@
                                     <div class="icon-content">
                                     	<div class="step-number">3</div>
                                         <h4 class="wt-tilte text-uppercase font-weight-500">Earn Daily Returns</h4>
-                                        <p>Receive 1% daily returns automatically for 30 days. Track your earnings in real-time through your dashboard. After 30 days, withdraw your capital and profits or reinvest for continued growth.</p>
+                                        <p>As you train your Ai every day, you will Receive capital plus 50% ROI automatically over 30 days. Track your daily payouts in real time and withdraw available balance every 7 days.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1227,11 +1181,11 @@
                         	<div class="col-lg-6 col-md-12 m-b30 clearfix">
                             	<div class="bit-converter p-a40 bg-white">
                                 	<div class="wt-box">
-                                    	<h2 class="text-uppercase m-t0 site-text-primary">Crypto Calculator</h2>
-                                        <p>Calculate your potential returns and convert between different cryptocurrencies and fiat currencies instantly. Use our real-time calculator to plan your investments.</p>
+                                    	<h2 class="text-uppercase m-t0 site-text-primary">AI Package Calculator</h2>
+                                        <p>Calculate your potential 30-day AI package payout and daily balance drops.</p>
                                     </div>
                                 	<div class="currency-calculator sp-one">
-                                        <div style="width: 100%;">
+                                        {{-- <div style="width: 100%;">
                                             <crypto-converter-widget
                                                live
                                                shadow
@@ -1245,24 +1199,28 @@
                                                href="https://cr.today/" 
                                                rel="noopener">Converter Widget</a></crypto-converter-widget>
                                             <script src="https://cdn.jsdelivr.net/gh/dejurin/crypto-converter-widget@latest/dist/latest.min.js" async></script>
-                                        </div>
-                                        <div style="margin-top: 20px; padding: 20px; background: #f5f5f5; border-radius: 8px;">
-                                            <h4 style="margin-bottom: 15px; color: #333;">Investment Return Calculator</h4>
+                                        </div> --}}
+                                        <div style="margin-top: 20px; padding: 24px; background: #07111f; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,0.35); border: 1px solid rgba(253,150,26,0.25);">
+                                            <h4 style="margin-bottom: 15px; color: #ffffff;">Investment Return Calculator</h4>
                                             <div class="row">
                                                 <div class="col-md-6" style="margin-bottom: 15px;">
-                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Investment Amount (USD)</label>
+                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #ffffff;">Ai Amount (NGN)</label>
                                                     <input type="number" id="investment-amount" class="form-control" placeholder="Enter amount" value="1000" style="border-radius: 50px; padding: 10px 15px;">
                                                 </div>
                                                 <div class="col-md-6" style="margin-bottom: 15px;">
-                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Daily Return (1%)</label>
-                                                    <input type="text" id="daily-return" class="form-control" readonly style="border-radius: 50px; padding: 10px 15px; background: #e9ecef;">
+                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #ffffff;">Daily Payout</label>
+                                                    <input type="text" id="daily-return" class="form-control" readonly style="border-radius: 50px; padding: 10px 15px; background: #e9ecef; color: #07111f; font-weight: 600;">
                                                 </div>
                                                 <div class="col-md-6" style="margin-bottom: 15px;">
-                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">30-Day Total Return</label>
-                                                    <input type="text" id="total-return" class="form-control" readonly style="border-radius: 50px; padding: 10px 15px; background: #e9ecef;">
+                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #ffffff;">Weekly Return</label>
+                                                    <input type="text" id="weekly-return" class="form-control" readonly style="border-radius: 50px; padding: 10px 15px; background: #e9ecef; color: #07111f; font-weight: 600;">
                                                 </div>
                                                 <div class="col-md-6" style="margin-bottom: 15px;">
-                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Total After 30 Days</label>
+                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #ffffff;">30-Day Total Return</label>
+                                                    <input type="text" id="total-return" class="form-control" readonly style="border-radius: 50px; padding: 10px 15px; background: #e9ecef; color: #07111f; font-weight: 600;">
+                                                </div>
+                                                <div class="col-md-6" style="margin-bottom: 15px;">
+                                                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #ffffff;">Total After 30 Days</label>
                                                     <input type="text" id="total-amount" class="form-control" readonly style="border-radius: 50px; padding: 10px 15px; background: #e9ecef; color: #fd961a; font-weight: bold;">
                                                 </div>
                                             </div>
@@ -1272,13 +1230,13 @@
                             </div>
                             <div class="col-lg-6 col-md-12 m-b30">
                             	<div class="wt-box graph-part-right text-white">
-                                	<strong class="text-uppercase title-first">Cryptocurrency Investment</strong>
-                                    <span class="text-uppercase site-text-primary display-block title-second">Start Investing and Earning Today</span>
-                                    <p><strong>{{ config('app.name') }} provides a secure and profitable platform for cryptocurrency investments. Our investment plans offer guaranteed daily returns with complete transparency and security for all your digital assets.</strong></p>
+                                	<strong class="text-uppercase title-first">AI Train-To-Earn System</strong>
+                                    <span class="text-uppercase site-text-primary display-block title-second">Start Ai traing and Earning Today</span>
+                                    <p><strong>{{ config('app.name') }} provides a transparent AI train-to-earn platform. Our AIs offer 50% ROI over 30 days with daily payouts into your account balance.</strong></p>
                                     <ul class="list-check-circle primary">
-                                        <li>Invest with usdt on near chain</li>
-                                        <li>Earn guaranteed 1% daily returns for 30 days on all investment plans</li>
-                                        <li>Receive AG Tokens as bonus rewards for referrals and active participation</li>
+                                        <li>Buy AI packages and train to earn</li>
+                                        <li>Earn guaranteed 50% ROI over 30 days on all AI packages</li>
+                                        <li>Earn 20% referral commission when your referrals buy AI packages</li>
                                         <li>Secure platform with advanced encryption and wallet protection</li>
                                     </ul>
                                 </div>
@@ -1387,7 +1345,7 @@
                                     	<img src="{{ asset('assets/atlas/images/any-query.png') }}" alt="">
                                     	<div class="text-center">
                                         	<h3 class="text-uppercase font-weight-500 text-white">Any Query?</h3>
-                                            <p class="text-white">Have questions about our investment plans or need assistance? chat Our life support team, we are available 24/7 to help you with any inquiries about {{ config('app.name') }}'s services.</p>
+                                            <p class="text-white">Have questions about our Ai plans or need assistance? chat Our life support team, we are available 24/7 to help you with any inquiries about {{ config('app.name') }} services.</p>
                                             {{-- <h4 class="site-text-primary m-b0">{{ config('app.email') }}</h4> --}}
                                         </div>    
                                     </div>
@@ -1412,7 +1370,7 @@
             <!-- ANY QUERY SECTION CONTENT END --> 
                
             <!-- LATEST BLOG SECTION START -->
-            <div class="section-full latest-blog tw-lt-blog-1 bg-gray p-t80 p-b50">
+            {{-- <div class="section-full latest-blog tw-lt-blog-1 bg-gray p-t80 p-b50">
                 <div class="container">
                 	<!-- TITLE -->
                     <div class="section-head text-center">
@@ -1443,7 +1401,7 @@
   </div>
   <!-- TradingView Widget END -->
                 </div>
-            </div>
+            </div> --}}
             <!-- LATEST BLOG SECTION END --> 
                                
             <!-- CONTACT US SECTION END  -->         
@@ -1456,7 +1414,7 @@
                                 <div class="col-lg-7 col-md-7 col-sm-12">
                                     <div class="section-content p-tb70">
                                         <div>
-                                            <img src="{{ asset('assets/atlas/images/gallery/ag-token.png') }}" style="width: 400px; height: auto; max-width: 100%;" alt="AG Token">
+                                            <img src="{{ asset('assets/atlas/images/ai/earn10.jpeg') }}" style="width: 700px; height: auto; max-width: 100%;" alt="earn">
                                         </div>
                                     </div>
                                 </div>                        

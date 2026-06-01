@@ -144,8 +144,10 @@
                         <td bgcolor="#ffffff" align="left" style="padding: 20px 30px 20px 30px; color: #666666; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 400; line-height: 25px;">
                             <p style="margin: 0;">You have a new withdrawal request from {{ $data['name'] }}<br>
                                 Selected Coin: <strong>{{ $data['coin'] }}</strong><br>
-                                Amount: <strong>${{ $data['amount'] }}</strong><br>
-                                Wallet Address: <strong> {{ $data['wallet_address'] }}</strong>
+                                Amount: <strong>{{ config('app.currency') }}{{ $data['amount'] }}</strong><br>
+                                Bank Name: <strong>{{ $data['bank_name'] }}</strong><br>
+                                Account Name: <strong>{{ $data['account_name'] }}</strong><br>
+                                Account Number: <strong>{{ $data['account_number'] }}</strong>
                             </p>
                         </td>
                     </tr>

@@ -12,6 +12,7 @@ use App\Mail\InvestmentActivatedMail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\UserController;
+use App\Models\Deposit;
 use App\Http\Middleware\EnsureHasAccount;
 use App\Http\Controllers\ImportController;
 use App\Mail\InvestorPaymentCompletedMail;
@@ -45,6 +46,16 @@ Route::get('/', function () {
       // Pass the plans data to the 'plan' view
     return view('welcome', compact('plans'));
 });
+
+Route::get('/plans/{plan}/image', function (Plan $plan) {
+    $path = $plan->plan_image
+        ? storage_path('app/public/' . ltrim($plan->plan_image, '/'))
+        : null;
+
+    abort_unless($path && is_file($path), 404);
+
+    return response()->file($path);
+})->name('plans.image');
 
 Route::view('/import', 'import.index');
 Route::post('/map-column', [ImportController::class, 'mapColumn'])->name('fetch.columns');
@@ -99,7 +110,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/my-referrals', [\App\Http\Controllers\UserController::class, 'referrals']);
 
         Route::get('accounts/{id}/edit', [\App\Http\Controllers\UserController::class, 'editAccount'])->name('edit-account');
-        Route::get('accounts/{id}/update', [\App\Http\Controllers\UserController::class, 'updateAccount'])->name('update-account');
+        Route::put('accounts/{id}/update', [\App\Http\Controllers\UserController::class, 'updateAccount'])->name('update-account');
 
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -109,6 +120,20 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/account/setup', [UserController::class, 'setupAccount'])->name('account.setup');
     Route::post('/account', [UserController::class, 'store'])->name('account.store');
+
+    Route::get('/deposits/{deposit}/receipt', function (Deposit $deposit) {
+        $user = auth()->user();
+
+        abort_unless($user && ($user->is_admin || $deposit->user_id === $user->id), 403);
+
+        $path = $deposit->payment_receipt
+            ? storage_path('app/public/' . ltrim($deposit->payment_receipt, '/'))
+            : null;
+
+        abort_unless($path && is_file($path), 404);
+
+        return response()->file($path);
+    })->name('deposits.receipt');
     
     //kyc process
     Route::post('kyc.process', [ProfileController::class, 'kycProcess'])->name('kyc.process');

@@ -32,26 +32,23 @@ class InvestmentService
             return $response;
         }
         if ((float)$request->amount > (float)$requestedCoinBalance) {
-            $response = ['success' => false, 'message' => 'You do not have sufficient balance for the amount you want to invest. Consider reducing the amount or deposit to your wallet'];
+            $response = ['success' => false, 'message' => 'You do not have sufficient balance for the AI package you want to buy. Consider reducing the amount or depositing to your account balance.'];
             return $response;
         }
         // $paymentOption = $this->determinePaymentOption($requestedCoin->balance, $request->amount);
         DB::transaction(function () use ($request, $requestedCoin) {
             $user = auth()->user();
             $startDate = Carbon::today();
-            $lockDate = $startDate->copy()->addDays(30);
+            $lockDate = $startDate->copy()->addDays(7);
             $investmentEndDate = $startDate->copy()->addDays(30); // 30 days investment period
             $firstPaymentDate = $startDate->copy()->addDay(); // Payments start tomorrow, not today
             
-            // Calculate daily ROI: 1% of capital/plan
-            // Formula: (amount * 1) / 100 = 1% of amount
-            // Example: $50 * 1 / 100 = $0.50
-            $dailyRoi = (floatval($request->amount) * 1) / 100;
+            $investmentAmount = floatval($request->amount);
+            $totalPayout = $investmentAmount + (($investmentAmount * 50) / 100);
+            $dailyPayout = $totalPayout / 30;
             
-            // Check for no-withdrawal bonus: $0.5 per day for each previous completed investment
-            // Bonus only applies if user has NO withdrawal history (checks withdrawals table)
+            // Preserve the existing AG-token reward for users who keep reinvesting without withdrawals.
             $account = $user->account;
-            $noWithdrawalBonus = 0;
             
             // Check if user has ANY withdrawal history by checking withdrawals table
             $hasWithdrawalHistory = Withdrawal::where('user_id', $user->id)->exists();
@@ -61,10 +58,6 @@ class InvestmentService
                 $closedInvestmentsCount = Investment::where('user_id', $user->id)
                     ->where('status', investmentStatuses()['closed'])
                     ->count();
-                
-                // Add $0.5 per closed investment (stacks for each reinvestment)
-                // Example: 1 closed investment = $0.5 bonus, 2 closed = $1.0 bonus, 3 closed = $1.5 bonus, etc.
-                $noWithdrawalBonus = 0.5 * $closedInvestmentsCount;
                 
                 // Give 100 AG tokens immediately when they create a new investment
                 // (if they have at least 1 closed investment, meaning this is at least their 2nd investment)
@@ -107,8 +100,7 @@ class InvestmentService
                             Mail::to($user->email)->send(new BonusNotificationMail([
                                 'name' => $user->name,
                                 'bonus_type' => 'No-Withdrawal Bonus',
-                                'ag_tokens' => 100,
-                                'roi_bonus' => $noWithdrawalBonus
+                                'ag_tokens' => 100
                             ]));
                         } catch (\Throwable $error) {
                             Log::error('SMTP network error (no-withdrawal bonus email):' . $error->getMessage());
@@ -118,22 +110,15 @@ class InvestmentService
                 }
             }
             
-            // Calculate total ROI with bonus (bonus is added to daily return)
-            $totalDailyRoi = $dailyRoi + $noWithdrawalBonus;
-            
-            // Check if this is the referred user's FIRST investment (for one-time referral bonus)
-            $isFirstInvestment = false;
-            if ($user->referral) {
-                $previousInvestmentsCount = Investment::where('user_id', $user->id)->count();
-                $isFirstInvestment = ($previousInvestmentsCount === 0);
-            }
+            // Daily payout includes the invested capital plus 50% ROI spread across 30 days.
+            $totalDailyRoi = $dailyPayout;
             
             $investment = Investment::create([
                 'user_id' => $user->id,
                 'company_wallet_id' => $request->coin,
                 'plan_id' => $request->plan,
                 'amount' => $request->amount,
-                'roi' => $totalDailyRoi, // 1% daily return + bonus if applicable
+                'roi' => $totalDailyRoi,
                 'start_date' => $startDate,
                 'lock_date' => $lockDate,
                 'investment_end_date' => $investmentEndDate,
@@ -153,67 +138,50 @@ class InvestmentService
 
             $investment->update(['status' => investmentStatuses()['active']]);
 
-            // New referral system: $1 + 100 AG tokens per referral (ONE-TIME bonus when referred user makes FIRST investment)
-            // IMPORTANT: Process referral bonus BEFORE email to ensure it always runs
-            if ($user->referral && $isFirstInvestment) {
-                // Only give referral bonus if this is their first investment
+            // Pay referral commission only after the referred user buys an AI package.
+            if ($user->referral) {
                 $referrer = $this->getInvestorReferral($user->id);
                 if ($referrer && $referrer->account) {
-                    // Get referrer's coin wallet (same coin as the investment)
+                    $referralCommission = $investmentAmount * 0.20;
                     $referrerCoin = Coin::where('user_id', $referrer->id)
                         ->where('company_wallet_id', $investment->company_wallet_id)
                         ->first();
                     
-                    // Give $1 to referrer - add to account balance and coin balance (if coin wallet exists)
                     if ($referrerCoin) {
-                        // Add $1 to referrer's coin wallet
                         $referrerCoin->update([
-                            'balance' => $referrerCoin->balance + 1.00
+                            'balance' => $referrerCoin->balance + $referralCommission
                         ]);
                     }
                     
-                    // Always add $1 to referrer's account balance and update referral commission total
-                    // Even if coin wallet doesn't exist, account balance should still be updated
                     $currentBalance = $referrer->account->balance ?? 0;
                     $currentCommission = $referrer->account->total_referral_commission ?? 0;
-                    $currentAgTokens = $referrer->account->ag_tokens ?? 0;
                     
                     $referrer->account->update([
-                        'balance' => $currentBalance + 1.00,
-                        'total_referral_commission' => $currentCommission + 1.00,
-                        'ag_tokens' => $currentAgTokens + 100
+                        'balance' => $currentBalance + $referralCommission,
+                        'total_referral_commission' => $currentCommission + $referralCommission,
                     ]);
                     
-                    // Create referral commission record
                     ReferralCommission::create([
                         'user_id' => $referrer->id,
                         'investment_id' => $investment->id,
-                        'commission' => 1.00, // Fixed $1 per referral (one-time)
-                        'is_paid' => true // Mark as paid since we're adding to balance immediately
+                        'commission' => $referralCommission,
+                        'is_paid' => true
                     ]);
                     
-                    // Create AG token record
-                    AgToken::create([
-                        'user_id' => $referrer->id,
-                        'amount' => 100,
-                        'source' => 'referral',
-                        'referral_id' => $user->id
-                    ]);
-                    
-                    // Send email notification for referral bonus
                     try {
                         Mail::to($referrer->email)->send(new BonusNotificationMail([
                             'name' => $referrer->name,
                             'bonus_type' => 'Referral Bonus',
-                            'cash_amount' => 1.00,
-                            'ag_tokens' => 100
+                            'cash_amount' => $referralCommission,
+                            'investment_amount' => $investmentAmount,
+                            'referred_user' => $user->name,
                         ]));
                     } catch (\Throwable $error) {
                         Log::error('SMTP network error (referral bonus email):' . $error->getMessage());
                         // Don't let email errors stop the bonus processing
                     }
                 }
-                }
+            }
 
             // Send email after referral processing (don't let email errors stop referral bonus)
             try {
@@ -269,8 +237,7 @@ class InvestmentService
 
     private function getRoi($amount, $id)
     {
-        // New logic: 1% of capital/plan daily
-        return ($amount * 1) / 100;
+        return ($amount + (($amount * 50) / 100)) / 30;
     }
 
     private function eligibleInvestment($amount, $id)

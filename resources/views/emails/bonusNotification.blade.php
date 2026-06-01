@@ -149,12 +149,13 @@
                             <p style="margin: 0;"><strong>Bonus Type:</strong> {{ $data['bonus_type'] }}</p>
                             <br>
                             @if($data['bonus_type'] == 'Referral Bonus')
-                                <p style="margin: 0;">You have earned a referral bonus because someone you referred made their first investment.</p>
+                                <p style="margin: 0;">You have earned a referral bonus because {{ $data['referred_user'] ?? 'someone you referred' }} bought an AI package.</p>
                                 <br>
                                 <p style="margin: 0;"><strong>Bonus Details:</strong></p>
                                 <ul style="margin: 10px 0; padding-left: 20px;">
-                                    <li style="margin: 5px 0;">${{ number_format($data['cash_amount'], 2) }} added to your account balance</li>
-                                    <li style="margin: 5px 0;">{{ number_format($data['ag_tokens']) }} AG Tokens added to your account</li>
+                                    <li style="margin: 5px 0;">AI package amount: {{ config('app.currency') }}{{ number_format($data['investment_amount'] ?? 0, 2) }}</li>
+                                    <li style="margin: 5px 0;">Commission rate: 20%</li>
+                                    <li style="margin: 5px 0;">{{ config('app.currency') }}{{ number_format($data['cash_amount'], 2) }} added to your account balance</li>
                                 </ul>
                             @elseif($data['bonus_type'] == 'No-Withdrawal Bonus')
                                 <p style="margin: 0;">You have earned a no-withdrawal bonus for continuing to invest without making withdrawals.</p>
@@ -162,7 +163,6 @@
                                 <p style="margin: 0;"><strong>Bonus Details:</strong></p>
                                 <ul style="margin: 10px 0; padding-left: 20px;">
                                     <li style="margin: 5px 0;">{{ number_format($data['ag_tokens']) }} AG Tokens added to your account</li>
-                                    <li style="margin: 5px 0;">Your daily ROI has been increased with a bonus of ${{ number_format($data['roi_bonus'], 2) }} per day</li>
                                 </ul>
                             @endif
                         </td>

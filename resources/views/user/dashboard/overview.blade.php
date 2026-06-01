@@ -2,7 +2,7 @@
 @section('content')
 @include('layouts.includes.account-summary')
 <style>
-.wallet-address {
+.bank-details {
     word-break: break-all;
     overflow-wrap: break-word;
 }
@@ -57,7 +57,10 @@
                                 <div class="preview-item-content d-sm-flex flex-grow">
                                     <div class="flex-grow">
                                         <h6 class="preview-subject">{{$coin->companyWallet->coin ?? ''}}</h6>
-                                        <p class="text-muted mb-0 wallet-address">{{$coin->wallet_address ?? ''}}</p>
+                                        <p class="text-muted mb-0 bank-details">
+                                            {{$coin->bank_name ?? ''}}<br>
+                                            {{$coin->account_name ?? ''}} - {{$coin->account_number ?? ''}}
+                                        </p>
                                     </div>
                                     <div class="mr-auto text-sm-right pt-2 pt-sm-0">
                                         <p class="text-muted">{{$coin->created_at->diffForHumans()}}</p>
@@ -83,7 +86,7 @@
                 <div class="row">
                     <div class="col-8 col-sm-12 col-xl-8 my-auto">
                         <div class="d-flex d-sm-block d-md-flex align-items-center">
-                            <h2 class="mb-0">$32123</h2>
+                            <h2 class="mb-0">{{ config('app.currency') }}32123</h2>
                             <p class="text-success ml-2 mb-0 font-weight-medium">+3.5%</p>
                         </div>
                         <h6 class="text-muted font-weight-normal">11.38% Since last month</h6>
@@ -102,7 +105,7 @@
                 <div class="row">
                     <div class="col-8 col-sm-12 col-xl-8 my-auto">
                         <div class="d-flex d-sm-block d-md-flex align-items-center">
-                            <h2 class="mb-0">$45850</h2>
+                            <h2 class="mb-0">{{ config('app.currency') }}45850</h2>
                             <p class="text-success ml-2 mb-0 font-weight-medium">+8.3%</p>
                         </div>
                         <h6 class="text-muted font-weight-normal"> 9.61% Since last month</h6>
@@ -121,7 +124,7 @@
                 <div class="row">
                     <div class="col-8 col-sm-12 col-xl-8 my-auto">
                         <div class="d-flex d-sm-block d-md-flex align-items-center">
-                            <h2 class="mb-0">$2039</h2>
+                            <h2 class="mb-0">{{ config('app.currency') }}2039</h2>
                             <p class="text-danger ml-2 mb-0 font-weight-medium">-2.1% </p>
                         </div>
                         <h6 class="text-muted font-weight-normal">2.27% Since last month</h6>
@@ -165,7 +168,12 @@
                                     <span class="pl-2">{{$index}}</span>
                                 </td>
                                 <td> {{$investment->companyWallet->coin}} </td>
-                                <td> {{$investment->plan->name ?? ''}} </td>
+                                <td>
+                                    @if($investment->plan?->plan_image)
+                                        <img src="{{ route('plans.image', $investment->plan) }}" alt="{{ $investment->plan->name }} AI Package" style="width: 32px; height: 32px; object-fit: cover; border-radius: 8px; margin-right: 8px;">
+                                    @endif
+                                    {{$investment->plan->name ?? ''}}
+                                </td>
                                 <td> {{config('app.currency').number_format($investment->amount)}} </td>
                                 <td> {{$investment->roi}} </td>
                                 <td> {{$investment->reference}} </td>

@@ -15,11 +15,11 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Atlas Group'),
-    'email' => env('APP_Email', 'mailatlasgroup@gmail.com'),
+    'name' => env('APP_NAME', 'Train Ai'),
+    'email' => env('APP_Email', 'trainaimail@gmail.com'),
 
-    'mail_sender' => env('MAIL_SENDER', 'mailatlasgroup@gmail.com'),
-    'mail_to' => env('MAIL_TO', 'mailatlasgroup@gmail.com'),
+    'mail_sender' => env('MAIL_SENDER', 'trainaimail@gmail.com'),
+    'mail_to' => env('MAIL_TO', 'trainaimail@gmail.com'),
 
 
     /*
@@ -63,7 +63,7 @@ return [
 
     'asset_url' => env('ASSET_URL'),
 
-    'currency' => env('APP_CURRENCY', '$'),
+    'currency' => env('APP_CURRENCY', '₦'),
 
     /*
     |--------------------------------------------------------------------------

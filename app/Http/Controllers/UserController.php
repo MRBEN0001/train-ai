@@ -49,34 +49,42 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        DB::transaction(function () use ($request) {
+        $validated = $request->validate([
+            'bank_name' => ['required', 'string', 'max:255'],
+            'account_name' => ['required', 'string', 'max:255'],
+            'account_number' => ['required', 'string', 'max:50'],
+        ]);
+
+        $companyWallets = CompanyWallet::all();
+
+        if ($companyWallets->isEmpty()) {
+            session()->flash('danger', 'Company account is not configured yet. Please contact admin.');
+            return redirect('/account/setup');
+        }
+
+        DB::transaction(function () use ($validated) {
             $user = auth()->user();
-            
-            $formRequest = $request->all();
-            
-            foreach ($formRequest as $key => $value) {
-                if (($key == '_token') || ($value == null) || ($key == '_method')) {
-                    continue;
-                }
-                
-                // Check if Coin record already exists for this wallet
+
+            foreach (CompanyWallet::all() as $companyWallet) {
                 $existingCoin = Coin::where('user_id', $user->id)
-                    ->where('company_wallet_id', $key)
+                    ->where('company_wallet_id', $companyWallet->id)
                     ->first();
-                
+
+                $bankDetails = [
+                    'wallet_address' => $validated['account_number'],
+                    'bank_name' => $validated['bank_name'],
+                    'account_name' => $validated['account_name'],
+                    'account_number' => $validated['account_number'],
+                ];
+
                 if ($existingCoin) {
-                    // Update existing coin record
-                    $existingCoin->update([
-                        'wallet_address' => $value
-                    ]);
+                    $existingCoin->update($bankDetails);
                 } else {
-                    // Create new coin record
-                    Coin::create([
+                    Coin::create(array_merge($bankDetails, [
                         'user_id' => $user->id,
-                        'company_wallet_id' => $key,
-                        'wallet_address' => $value,
+                        'company_wallet_id' => $companyWallet->id,
                         'balance' => 0.0
-                    ]);
+                    ]));
                 }
             }
             
@@ -88,7 +96,7 @@ class UserController extends Controller
             }
         });
 
-        session()->flash('success', 'Account succesfully created');
+        session()->flash('success', 'Bank details successfully saved');
         return redirect('/dashboard');
     }
 
@@ -113,8 +121,9 @@ class UserController extends Controller
 
     public function deposit()
     {
-        $coins = $this->getUserCoins();
-        return view('user.account.deposit.new')->with('coins', $coins);
+        $companyAccount = CompanyWallet::first();
+
+        return view('user.account.deposit.new')->with('companyAccount', $companyAccount);
     }
 
     public function depositHistory()
@@ -128,33 +137,32 @@ class UserController extends Controller
 
     public function createDeposit(Request $request)
     {
+        $validated = $request->validate([
+            'amount' => ['required', 'numeric', 'min:1'],
+            'payment_receipt' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ]);
+
+        $companyAccount = CompanyWallet::first();
+
+        if (!$companyAccount) {
+            session()->flash('danger', 'Company account is not configured yet. Please contact admin.');
+            return redirect('/deposits/create');
+        }
+
+        $receiptPath = $request->file('payment_receipt')->store('payment-receipts', 'public');
+
         Deposit::create([
             'user_id' => me()->id,
-            'company_wallet_id' => $request->coin,
-            'amount' => $request->amount,
-            'reference' => $request->reference,
-        ]);
-        session()->flash('success', 'Deposit Submitted Succesfully');
-        return redirect('/deposit/reference');
-    }
-
-    public function addDepositReference()
-    {
-        $walletAddress = CompanyWallet::find($this->myPendingDeposit()->company_wallet_id)->wallet_address;
-        return view('user.account.deposit.reference')->with(['deposit' => $this->myPendingDeposit(), 'walletAddress' => $walletAddress]);
-    }
-
-    public function submitDepositReference(Request $request, $id)
-    {
-        $deposit = Deposit::find($id);
-        $deposit->update([
-            'reference' => $request->reference
+            'company_wallet_id' => $companyAccount->id,
+            'amount' => $validated['amount'],
+            'payment_receipt' => $receiptPath,
+            'status' => 'pending',
         ]);
 
         $data = [
-            'user' => $deposit->user->name,
-            'amount' => $deposit->amount,
-            'coin' => $deposit->companyWallet->coin,
+            'user' => me()->name,
+            'amount' => $validated['amount'],
+            'coin' => $companyAccount->coin,
         ];
 
         try {
@@ -162,8 +170,19 @@ class UserController extends Controller
         } catch (\Throwable $error) {
             Log::error('SMTP network error:' . $error->getMessage());
         }
-        session()->flash('success', 'You will recieve an email as soon as your deposit is approaved');
+
+        session()->flash('success', 'Fund account request submitted successfully. Will be approved in a jiffy');
         return redirect('/deposits');
+    }
+
+    public function addDepositReference()
+    {
+        return redirect('/deposits/create');
+    }
+
+    public function submitDepositReference(Request $request, $id)
+    {
+        return redirect('/deposits/create');
     }
 
     public function cancelDepost($id)

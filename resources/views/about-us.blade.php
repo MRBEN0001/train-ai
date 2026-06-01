@@ -35,20 +35,20 @@
                 <div class="col-lg-6 col-md-6 m-b30">
                     <div class="section-head text-left">
                         <span class="wt-title-subline text-gray-dark font-16 m-b15">About {{ config('app.name') }}</span>
-                        <h2 class="text-uppercase">Your Trusted Cryptocurrency Investment Partner</h2>
+                        <h2 class="text-uppercase">Your Trusted AI Train-To-Earn Partner</h2>
                         <div class="wt-separator-outer"><div class="wt-separator site-bg-primary"></div></div>
-                        <p><strong>{{ config('app.name') }} is a leading cryptocurrency investment platform dedicated to providing secure, transparent, and profitable investment opportunities for individuals seeking to grow their wealth in the digital asset market.</strong></p>
+                        <p><strong>{{ config('app.name') }} is an AI train-to-earn platform dedicated to providing transparent AI package investment opportunities for users seeking daily earning potential.</strong></p>
                         <p>
-                            Founded with a vision to democratize cryptocurrency investments, {{ config('app.name') }} combines cutting-edge technology with proven investment strategies to deliver consistent returns. Our platform offers guaranteed daily returns of 1% for 30 days on all investment plans, making it accessible for both beginners and experienced investors. We pride ourselves on complete transparency, advanced security measures, and a user-friendly experience that empowers our clients to make informed investment decisions.
+                            Founded with a vision to simplify AI-powered earning, {{ config('app.name') }} combines technology with a clear 30-day package structure. Our platform offers 50% ROI over 30 days on all AI packages, with capital plus ROI paid into user balances daily.
                         </p>
                         <p>
-                            At {{ config('app.name') }}, we understand that trust is the foundation of any successful investment relationship. That's why we've implemented state-of-the-art encryption, secure wallet protection, and transparent processes that allow you to track your investments in real-time. We operate exclusively with USDT (Tether) on the NEAR blockchain, leveraging one of the most efficient and secure blockchain networks available. This choice ensures fast transaction processing, minimal fees, and enhanced security through NEAR's innovative sharding technology. Our innovative AG Token rewards system provides additional value through referral bonuses and active participation incentives, creating a comprehensive investment ecosystem that benefits all our members.
+                            At {{ config('app.name') }}, we understand that trust is the foundation of any successful investment relationship. That's why we've implemented transparent processes that allow you to track your AI package payouts in real time. Our AG Token rewards system also provides additional value through referral bonuses and active participation incentives.
                         </p>
                     </div>
                 </div>
-                <div class="col-lg-6 col-md-6 m-b30">
+                <div class="col-lg-6 col-md-6 m-b30 d-none d-md-block">
                     <div class="wt-media">
-                        <img src="{{ asset('assets/atlas/images/gallery/ag-token.png') }}" alt="" class="img-responsive"/>
+                        <img src="{{ asset('assets/atlas/images/st-1.png') }}" alt="" class="img-responsive"/>
                     </div>
                 </div>
             </div>
@@ -66,7 +66,7 @@
                 <div class="wt-separator-outer">
                     <div class="wt-separator site-bg-primary"></div>
                 </div>
-                <p>{{ config('app.name') }} stands out in the cryptocurrency investment landscape through our commitment to security, transparency, and consistent returns. Discover what makes us the preferred choice for thousands of investors worldwide.</p>
+                <p>{{ config('app.name') }} stands out through our commitment to transparency, consistent daily payouts, and a simple AI package structure.</p>
             </div>
             <!-- TITLE END-->
             <div class="section-content">
@@ -79,8 +79,8 @@
                                 <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-29.png') }}" alt=""></a>
                             </div>
                             <div class="icon-content">
-                                <h4 class="wt-tilte text-uppercase font-weight-500">Guaranteed Daily Returns</h4>
-                                <p>Earn consistent 1% daily returns for 30 days on all investment plans. Our proven investment strategies ensure reliable income generation with complete transparency in every transaction.</p>
+                                <h4 class="wt-tilte text-uppercase font-weight-500">Guaranteed Daily Payouts</h4>
+                                <p>Earn daily balance drops for 30 days on all AI packages. Capital plus 50% ROI is divided into transparent daily payouts.</p>
                             </div>
                         </div>
                     </div>
@@ -91,8 +91,8 @@
                                 <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-28.png') }}" alt=""></a>
                             </div>
                             <div class="icon-content ">
-                                <h4 class="wt-tilte text-uppercase font-weight-500">Multiple Investment Plans</h4>
-                                <p>Choose from a variety of investment plans designed to suit different financial goals and risk preferences. All plans offer the same guaranteed 1% daily return structure.</p>
+                                <h4 class="wt-tilte text-uppercase font-weight-500">Multiple AI Packages</h4>
+                                <p>Choose from a variety of AI packages designed for different budgets. All packages offer the same 50% ROI over 30 days.</p>
                             </div>
                         </div>
                     </div>
@@ -115,8 +115,8 @@
                                 <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-19.png') }}" alt=""></a>
                             </div>
                             <div class="icon-content">
-                                <h4 class="wt-tilte text-uppercase font-weight-500">AG Token Rewards</h4>
-                                <p>Earn bonus AG Tokens through our referral program and active participation. Our native token system adds extra value to your investment portfolio and provides additional earning opportunities.</p>
+                                <h4 class="wt-tilte text-uppercase font-weight-500">Referral Rewards</h4>
+                                <p>Earn 20% commission from every AI package bought by users you refer. Commission is credited after the referred user completes a purchase.</p>
                             </div>
                         </div>
                     </div>
@@ -174,7 +174,7 @@
                     
                     <div class="col-md-3 col-sm-6">
                         <div class="m-b30 text-black wt-icon-box-wraper center">
-                            <div class="counter font-70 font-weight-800 m-b5">$50M+</div>
+                            <div class="counter font-70 font-weight-800 m-b5">{{ config('app.currency') }}50M+</div>
                             <span class="font-18">Total Investments</span>
                         </div>
                     </div>

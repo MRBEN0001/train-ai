@@ -17,9 +17,15 @@ class CompanyWalletResource extends Resource
 {
     protected static ?string $model = CompanyWallet::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-folder-remove';
+    protected static ?string $navigationIcon = 'heroicon-o-credit-card';
 
     protected static ?string $navigationGroup = 'Company Management';
+
+    protected static ?string $navigationLabel = 'Company Accounts';
+
+    protected static ?string $modelLabel = 'Company Account';
+
+    protected static ?string $pluralModelLabel = 'Company Accounts';
 
     public static function form(Form $form): Form
     {
@@ -27,16 +33,29 @@ class CompanyWalletResource extends Resource
             ->schema(
                 [
                     Forms\Components\TextInput::make('coin')
+                        ->label('Account Label')
                         ->required()
                         ->unique(ignoreRecord: true, table: 'company_wallets', column: 'coin')
-                        ->helperText('The coin name (e.g., USDT). Users will see this when setting up their wallet. Only one entry per coin is allowed.'),
+                        ->default('Naira Account')
+                        ->helperText('A short label users will see when choosing where to pay, e.g. Naira Account.'),
                     Forms\Components\TextInput::make('abbr')
+                        ->label('Currency Code')
                         ->required()
-                        ->helperText('Abbreviation (e.g., USDT)'),
-                    Forms\Components\TextInput::make('wallet_address')
+                        ->default('NGN')
+                        ->helperText('Use NGN for naira.'),
+                    Forms\Components\TextInput::make('bank_name')
                         ->required()
-                        ->label('Company Wallet Address')
-                        ->helperText('This is the wallet address where users will send deposits.'),
+                        ->label('Bank Name')
+                        ->maxLength(255),
+                    Forms\Components\TextInput::make('account_name')
+                        ->required()
+                        ->label('Account Name')
+                        ->maxLength(255),
+                    Forms\Components\TextInput::make('account_number')
+                        ->required()
+                        ->label('Account Number')
+                        ->maxLength(50)
+                        ->helperText('Users will pay for AI packages into this account.'),
                 ]
             );
     }
@@ -45,9 +64,11 @@ class CompanyWalletResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('coin')->searchable(),
-                Tables\Columns\TextColumn::make('abbr'),
-                Tables\Columns\TextColumn::make('wallet_address'),
+                Tables\Columns\TextColumn::make('coin')->label('Account Label')->searchable(),
+                Tables\Columns\TextColumn::make('abbr')->label('Currency'),
+                Tables\Columns\TextColumn::make('bank_name')->label('Bank Name')->searchable(),
+                Tables\Columns\TextColumn::make('account_name')->label('Account Name')->searchable(),
+                Tables\Columns\TextColumn::make('account_number')->label('Account Number')->searchable(),
             ])
             ->filters([
                 //
@@ -77,7 +98,7 @@ class CompanyWalletResource extends Resource
     }
     public static function canDelete(Model $record): bool
     {
-        // Allow deletion if no coins are using this wallet
+        // Allow deletion if no user accounts are using this company account.
         return $record->coins()->count() === 0;
     }
 }

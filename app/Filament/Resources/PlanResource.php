@@ -29,28 +29,36 @@ class PlanResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\FileUpload::make('plan_image')
+                    ->label('AI Image')
+                    ->image()
+                    ->disk('public')
+                    ->directory('plan-images')
+                    ->visibility('public')
+                    ->maxSize(4096)
+                    ->helperText('Upload the AI image that should show before this package name.'),
                 Forms\Components\TextInput::make('name')
-                    ->label('Plan Name')
+                    ->label('AI Package Name')
                     ->required()
-                    ->helperText('Enter the plan name (e.g., Bronze, Silver, Gold)'),
+                    ->helperText('Enter the AI package name (e.g., Bronze, Silver, Gold)'),
                 Forms\Components\TextInput::make('min')
                     ->label('Minimum Investment Amount')
                     ->required()
-                    ->placeholder('E.g., 1000 for $1000')
+                    ->placeholder('E.g., 1000 for ₦1000')
                     ->numeric()
                     ->helperText('Minimum amount users can invest in this plan'),
                 Forms\Components\TextInput::make('max')
                     ->label('Maximum Investment Amount')
                     ->required()
-                    ->placeholder('E.g., 10000 for $10000')
+                    ->placeholder('E.g., 10000 for ₦10000')
                     ->numeric()
                     ->helperText('Maximum amount users can invest in this plan'),
                 Forms\Components\Placeholder::make('return_info')
                     ->label('Return Information')
-                    ->content('All plans have a flat 1% daily return. Investment period is 30 days. This is automatically calculated by the system.'),
+                    ->content('All AI packages have a flat 50% ROI over 30 days. Capital plus ROI is paid into the user balance daily.'),
                 Forms\Components\Placeholder::make('referral_info')
                     ->label('Referral Information')
-                    ->content('Referral bonus is fixed at $1 per referral + 100 AG tokens. This is automatically given when a referred user makes an investment.'),
+                    ->content('Referral bonus is 20% of each AI package bought by a referred user. It is credited after the referred user buys.'),
             ]);
     }
 
@@ -58,24 +66,29 @@ class PlanResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\ImageColumn::make('plan_image')
+                    ->label('AI Image')
+                    ->getStateUsing(fn (Plan $record) => $record->plan_image ? route('plans.image', $record) : null)
+                    ->size(48)
+                    ->square(),
                 Tables\Columns\TextColumn::make('name')
-                    ->label('Plan Name')
+                    ->label('AI Package')
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('min')
                     ->label('Min Amount')
-                    ->formatStateUsing(fn ($state) => '$' . number_format($state, 2))
+                    ->formatStateUsing(fn ($state) => config('app.currency') . number_format($state, 2))
                     ->sortable(),
                 Tables\Columns\TextColumn::make('max')
                     ->label('Max Amount')
-                    ->formatStateUsing(fn ($state) => '$' . number_format($state, 2))
+                    ->formatStateUsing(fn ($state) => config('app.currency') . number_format($state, 2))
                     ->sortable(),
                 Tables\Columns\TextColumn::make('return_info')
-                    ->label('Daily Return')
-                    ->default('1% (Fixed)'),
+                    ->label('Return')
+                    ->default('50% ROI / 30 days'),
                 Tables\Columns\TextColumn::make('referral_info')
                     ->label('Referral Bonus')
-                    ->default('$1 + 100 AG Tokens'),
+                    ->default('20% of referred AI purchase'),
             ])
             ->filters([
                 //

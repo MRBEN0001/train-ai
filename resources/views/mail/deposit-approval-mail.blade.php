@@ -145,7 +145,7 @@
                         <td bgcolor="#ffffff" align="left" style="padding: 20px 30px 20px 30px; color: #666666; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 400; line-height: 25px;">
                             <p style="margin: 0;"> Hello {{ $data['name'] }},
                                 Your <strong>{{ $data['coin'] }}</strong>
-                                deposit of <strong> ${{ $data['amount'] }}</strong>
+                                deposit of <strong>{{ config('app.currency') }}{{ $data['amount'] }}</strong>
                                 has been approved. <br>
                             </p>
                         </td>

@@ -110,7 +110,7 @@
                     <div class="col-md-7 col-lg-7">
                         <ul class="unstyled bitcoin-stats text-center">
                             <li>
-                                <h6>9,450 USD</h6><span>Last trade price</span></li>
+                                <h6>{{ config('app.currency') }}9,450</h6><span>Last trade price</span></li>
                             <li>
                                 <h6>+5.26%</h6><span>24 hour price</span></li>
                             <li>
@@ -342,7 +342,7 @@
                         <!-- Facts Starts -->
                         <div class="facts-footer">
                             <div>
-                                <h5>$198.76B</h5>
+                                <h5>{{ config('app.currency') }}198.76B</h5>
                                 <span>Market cap</span>
                             </div>
                             <div>

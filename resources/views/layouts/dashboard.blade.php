@@ -210,7 +210,7 @@
                     <div class="collapse" id="ui-basic-investments">
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link" href="/investments">History</a></li>
-                            <li class="nav-item"> <a class="nav-link" href="/invest">Invest</a></li>
+                            <li class="nav-item"> <a class="nav-link" href="/invest">Buy Ai</a></li>
 
                         </ul>
                     </div>

@@ -11,7 +11,14 @@ class Coin extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'account_id', 'company_wallet_id', 'wallet_address', 'balance'
+        'user_id',
+        'account_id',
+        'company_wallet_id',
+        'wallet_address',
+        'bank_name',
+        'account_name',
+        'account_number',
+        'balance',
     ];
 
     public function user(): BelongsTo
@@ -26,6 +33,9 @@ class Coin extends Model
 
     protected $attributes = [
         'wallet_address' => '',
+        'bank_name' => '',
+        'account_name' => '',
+        'account_number' => '',
     ];
 
 }

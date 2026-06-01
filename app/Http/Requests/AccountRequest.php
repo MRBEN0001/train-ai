@@ -24,7 +24,9 @@ class AccountRequest extends FormRequest
     public function rules()
     {
         return [
-            'walletAddress' => ['required']
+            'bank_name' => ['required', 'string', 'max:255'],
+            'account_name' => ['required', 'string', 'max:255'],
+            'account_number' => ['required', 'string', 'max:50'],
         ];
     }
 }

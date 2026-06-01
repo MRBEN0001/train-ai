@@ -13,18 +13,19 @@
                     <h4>{{ session('message') ?? 'Deposit Request Recieved!' }}</h4>
 
                     <p class="card-description">Follow the steps below to complete your deposit<br> 1.
-                        copy the <strong>{{ $deposit->companyWallet->coin }} </strong>wallet address below
-                        and deposit the sum of <strong>${{ $deposit->amount ?? '' }}</strong>
-                        <br>2. After deposit, copy transaction hash or reference and
-                        enter in the input box below. <br> 3. Submit the transaction reference
+                        Pay the sum of <strong>{{ config('app.currency') }}{{ $deposit->amount ?? '' }}</strong>
+                        into the company account below.
+                        <br>2. After payment, copy your transaction reference and
+                        enter it in the input box below. <br> 3. Submit the transaction reference
                         {{-- <br> <strong>You will be notified once your investment is activated</strong> --}}
                     </p>
 
-                    <span class="badge badge-lg btn-theme d-inline-block text-wrap text-break"
+                    <span class="badge badge-lg btn-theme d-inline-block text-wrap text-break text-left"
                         style="background-color: #0C1A32; font-size:16px;">
-                        Deposit Address: <br class="d-md-none"> {{ $walletAddress ?? '' }}
+                        Bank Name: {{ $deposit->companyWallet->bank_name ?? 'N/A' }}<br>
+                        Account Name: {{ $deposit->companyWallet->account_name ?? 'N/A' }}<br>
+                        Account Number: {{ $deposit->companyWallet->account_number ?? $walletAddress ?? 'N/A' }}
                     </span>
-                    {{-- <span class="badge badge-lg btn-theme" style="background-color: #0C1A32; font-size:16px">Deposit Address: {{ $walletAddress ?? '' }}</span> --}}
 
                     <form class="form" action="/deposits/{{ $deposit->id }}/reference" method="post">
                         @csrf

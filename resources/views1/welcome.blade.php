@@ -225,7 +225,7 @@
                                         <header class="pricing-header">
                                             <h2>GET 0.007 BTC <span>For </span></h2>
                                             <div class="price">
-                                                <span class="currency"><i class="fa fa-dollar"></i></span>
+                                                <span class="currency">{{ config('app.currency') }}</span>
                                                 <span class="value">100</span>
                                             </div>
                                         </header>
@@ -237,7 +237,7 @@
                                     <!-- Sell Pricing Table #1 Starts -->
                                     <li data-type="sell" class="is-hidden">
                                         <header class="pricing-header">
-                                            <h2>GET 100 USD <span>For </span></h2>
+                                            <h2>GET 100 NGN <span>For </span></h2>
 
                                             <div class="price">
                                                 <span class="currency"><i class="fa fa-bitcoin"></i></span>
@@ -258,7 +258,7 @@
                                         <header class="pricing-header">
                                             <h2>GET 0.015 BTC <span>For </span></h2>
                                             <div class="price">
-                                                <span class="currency"><i class="fa fa-dollar"></i></span>
+                                                <span class="currency">{{ config('app.currency') }}</span>
                                                 <span class="value">300</span>
                                             </div>
                                         </header>
@@ -270,7 +270,7 @@
                                     <!-- Sell Pricing Table #2 Starts -->
                                     <li data-type="sell" class="is-hidden">
                                         <header class="pricing-header">
-                                            <h2>GET 1000 USD <span>For </span></h2>
+                                            <h2>GET 1000 NGN <span>For </span></h2>
                                             <div class="price">
                                                 <span class="currency"><i class="fa fa-bitcoin"></i></span>
                                                 <span class="value">0.5</span>
@@ -290,7 +290,7 @@
                                         <header class="pricing-header">
                                             <h2>GET 0.031 BTC <span>For </span></h2>
                                             <div class="price">
-                                                <span class="currency"><i class="fa fa-dollar"></i></span>
+                                                <span class="currency">{{ config('app.currency') }}</span>
                                                 <span class="value">500</span>
                                             </div>
                                         </header>
@@ -302,7 +302,7 @@
                                     <!-- Yearlt Pricing Table #3 Starts -->
                                     <li data-type="sell" class="is-hidden">
                                         <header class="pricing-header">
-                                            <h2>GET 3000 USD <span>For </span></h2>
+                                            <h2>GET 3000 NGN <span>For </span></h2>
 
                                             <div class="price">
                                                 <span class="currency"><i class="fa fa-bitcoin"></i></span>
@@ -323,7 +323,7 @@
                                         <header class="pricing-header">
                                             <h2>GET 0.081 BTC <span>For </span></h2>
                                             <div class="price">
-                                                <span class="currency"><i class="fa fa-dollar"></i></span>
+                                                <span class="currency">{{ config('app.currency') }}</span>
                                                 <span class="value">1,000</span>
                                             </div>
                                         </header>
@@ -335,7 +335,7 @@
                                     <!-- Sell Pricing Table #4 Starts -->
                                     <li data-type="sell" class="is-hidden">
                                         <header class="pricing-header">
-                                            <h2>GET 9000 USD <span>For </span></h2>
+                                            <h2>GET 9000 NGN <span>For </span></h2>
                                             <div class="price">
                                                 <span class="currency"><i class="fa fa-bitcoin"></i></span>
                                                 <span class="value">2</span>

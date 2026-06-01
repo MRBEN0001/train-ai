@@ -1,5 +1,5 @@
 @extends('layouts.guest')
-@section('title', 'Investment Plans')
+@section('title', 'AI Packages')
 
 @section('content')
   <!-- CONTENT START -->
@@ -11,7 +11,7 @@
         <div class="overlay-main bg-black opacity-07"></div>
         <div class="container">
             <div class="wt-bnr-inr-entry">
-                <h1 class="text-white">Investment Plans</h1>
+                <h1 class="text-white">AI Packages</h1>
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
         <div class="container">
             <ul class="wt-breadcrumb breadcrumb-style-2">
                 <li><a href="{{ url('/') }}"><i class="fa fa-home"></i> Home</a></li>
-                <li>Investment Plans</li>
+                <li>AI Packages</li>
             </ul>
         </div>
     </div>
@@ -33,12 +33,12 @@
         <div class="container">
             <!-- TITLE START-->
             <div class="section-head text-center">
-                <span class="wt-title-subline font-16 text-gray-dark m-b15">Choose Your Plan</span>
-                <h2 class="text-uppercase">Our Investment Plans</h2>
+                <span class="wt-title-subline font-16 text-gray-dark m-b15">Choose Your AI Package</span>
+                <h2 class="text-uppercase">Our AI Packages</h2>
                 <div class="wt-separator-outer">
                     <div class="wt-separator site-bg-primary"></div>
                 </div>
-                <p>All our investment plans offer <strong>1% daily returns for 30 days</strong>. Choose the plan that best suits your investment goals. Capital is locked for 30 days before withdrawal.</p>
+                <p>All AI packages offer <strong>50% ROI over 30 days</strong>. Your capital plus ROI is divided into 30 daily payouts, and withdrawals are available every 7 days from your investment date.</p>
             </div>
             <!-- TITLE END-->
             
@@ -50,6 +50,9 @@
                         <div class="wt-icon-box-wraper p-a30 bg-white text-center plan-card" style="border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%;">
                             <div class="icon-lg site-text-primary m-b20" style="text-align: center !important; display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important;">
                                 <div class="icon-cell" style="font-size: 48px; font-weight: 700; color: #fd961a; text-align: center !important; display: inline-block !important; margin: 0 auto !important; width: auto !important;">
+                                    @if($plan->plan_image)
+                                        <img src="{{ route('plans.image', $plan) }}" alt="{{ $plan->name }} AI Package" style="width: 96px; height: 96px; object-fit: cover; border-radius: 18px; display: block; margin: 0 auto 15px;">
+                                    @endif
                                     {{ $plan->name }}
                                 </div>
                             </div>
@@ -58,8 +61,8 @@
                                 
                                 <div class="plan-details m-b30" style="text-align: left;">
                                     <div class="plan-item m-b15" style="padding: 12px; background: #f8f9fa; border-radius: 5px; border-left: 3px solid #fd961a;">
-                                        <strong style="color: #333; display: block; margin-bottom: 5px;">Daily Return:</strong>
-                                        <span style="color: #fd961a; font-size: 20px; font-weight: 700;">1% Daily</span>
+                                        <strong style="color: #333; display: block; margin-bottom: 5px;">ROI:</strong>
+                                        <span style="color: #fd961a; font-size: 20px; font-weight: 700;">50% in 30 Days</span>
                                     </div>
                                     
                                     <div class="plan-item m-b15" style="padding: 12px; background: #f8f9fa; border-radius: 5px; border-left: 3px solid #fd961a;">
@@ -69,33 +72,33 @@
                                     
                                     <div class="plan-item m-b15" style="padding: 12px; background: #f8f9fa; border-radius: 5px; border-left: 3px solid #fd961a;">
                                         <strong style="color: #333; display: block; margin-bottom: 5px;">Minimum Investment:</strong>
-                                        <span style="color: #666; font-size: 18px; font-weight: 600;">${{ number_format($plan->min, 2) }}</span>
+                                        <span style="color: #666; font-size: 18px; font-weight: 600;">{{ config('app.currency') }}{{ number_format($plan->min, 2) }}</span>
                                     </div>
                                     
                                     <div class="plan-item m-b15" style="padding: 12px; background: #f8f9fa; border-radius: 5px; border-left: 3px solid #fd961a;">
                                         <strong style="color: #333; display: block; margin-bottom: 5px;">Maximum Investment:</strong>
-                                        <span style="color: #666; font-size: 18px; font-weight: 600;">${{ number_format($plan->max, 2) }}</span>
+                                        <span style="color: #666; font-size: 18px; font-weight: 600;">{{ config('app.currency') }}{{ number_format($plan->max, 2) }}</span>
                                     </div>
                                     
                                     <div class="plan-item m-b15" style="padding: 12px; background: #f8f9fa; border-radius: 5px; border-left: 3px solid #fd961a;">
                                         <strong style="color: #333; display: block; margin-bottom: 5px;">Referral Bonus:</strong>
-                                        <span style="color: #666; font-size: 16px;">$1 + 100 AG Tokens</span>
+                                        <span style="color: #666; font-size: 16px;">20% of referred AI purchase</span>
                                     </div>
                                     
                                     <div class="plan-item m-b15" style="padding: 12px; background: #e8f5e9; border-radius: 5px; border-left: 3px solid #4caf50;">
                                         <strong style="color: #333; display: block; margin-bottom: 5px;">Total Return (30 Days):</strong>
-                                        <span style="color: #4caf50; font-size: 20px; font-weight: 700;">30% Total</span>
+                                        <span style="color: #4caf50; font-size: 20px; font-weight: 700;">150% Total Payout</span>
                                     </div>
                                 </div>
                                 
                                 <div class="plan-action">
                                     @auth
                                         <a href="{{ route('form') }}" class="site-button site-btn-effect" style="background-color: #fd961a !important; border-color: #fd961a !important; padding: 12px 30px; border-radius: 50px; font-weight: 600; text-transform: uppercase; color: #fff !important;">
-                                            Invest Now
+                                            Buy Ai
                                         </a>
                                     @else
                                         <a href="{{ route('login') }}" class="site-button site-btn-effect" style="background-color: #fd961a !important; border-color: #fd961a !important; padding: 12px 30px; border-radius: 50px; font-weight: 600; text-transform: uppercase; color: #fff !important;">
-                                            Invest Now
+                                            Buy Ai
                                         </a>
                                     @endauth
                                 </div>
@@ -142,8 +145,8 @@
                                 <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-29.png') }}" alt=""></a>
                             </div>
                             <div class="icon-content">
-                                <h4 class="wt-tilte text-uppercase font-weight-500">Guaranteed Daily Returns</h4>
-                                <p>Earn consistent 1% daily returns for 30 days on all investment plans. Our proven investment strategies ensure reliable income generation with complete transparency in every transaction.</p>
+                                <h4 class="wt-tilte text-uppercase font-weight-500">Daily AI Earnings</h4>
+                                <p>Earn daily payouts for 30 days from every AI package. The system spreads your capital plus 50% ROI into automatic daily balance drops.</p>
                             </div>
                         </div>
                     </div>
@@ -154,8 +157,8 @@
                                 <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-28.png') }}" alt=""></a>
                             </div>
                             <div class="icon-content ">
-                                <h4 class="wt-tilte text-uppercase font-weight-500">Multiple Investment Plans</h4>
-                                <p>Choose from a variety of investment plans designed to suit different financial goals and risk preferences. All plans offer the same guaranteed 1% daily return structure.</p>
+                                <h4 class="wt-tilte text-uppercase font-weight-500">Multiple AI Packages</h4>
+                                <p>Choose from a variety of AI packages designed for different budgets. All packages use the same 50% ROI and 30-day payout structure.</p>
                             </div>
                         </div>
                     </div>
@@ -178,8 +181,8 @@
                                 <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-19.png') }}" alt=""></a>
                             </div>
                             <div class="icon-content">
-                                <h4 class="wt-tilte text-uppercase font-weight-500">AG Token Rewards</h4>
-                                <p>Earn bonus AG Tokens through our referral program and active participation. Our native token system adds extra value to your investment portfolio and provides additional earning opportunities.</p>
+                                <h4 class="wt-tilte text-uppercase font-weight-500">Referral Rewards</h4>
+                                <p>Earn 20% commission from every AI package bought by users you refer. Commission is credited after the referred user completes a purchase.</p>
                             </div>
                         </div>
                     </div>
@@ -196,17 +199,7 @@
                         </div>
                     </div>
                     <!-- COLUMNS 6 -->
-                    <div class="col-lg-4 col-md-6 m-b30 animate_line">
-                        <div class="wt-icon-box-wraper  p-a30 center bg-white m-a5">
-                            <div class="icon-lg site-text-primary m-b20">
-                                <a href="#" class="icon-cell"><img src="{{ asset('assets/atlas/images/icon/pick-38.png') }}" alt=""></a>
-                            </div>
-                            <div class="icon-content">
-                                <h4 class="wt-tilte text-uppercase font-weight-500">USDT on NEAR Blockchain</h4>
-                                <p>Invest using USDT (Tether) on the NEAR blockchain, one of the fastest and most cost-effective blockchain networks. Enjoy near-instant transactions, minimal fees, and enhanced security through NEAR's innovative sharding technology.</p>
-                            </div>
-                        </div>
-                    </div>
+                
                     
                 </div>
             </div>
@@ -237,7 +230,7 @@
                     
                     <div class="col-md-3 col-sm-6">
                         <div class="m-b30 text-black wt-icon-box-wraper center">
-                            <div class="counter font-70 font-weight-800 m-b5">$50M+</div>
+                            <div class="counter font-70 font-weight-800 m-b5">{{ config('app.currency') }}50M+</div>
                             <span class="font-18">Total Investments</span>
                         </div>
                     </div>

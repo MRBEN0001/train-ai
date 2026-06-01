@@ -146,10 +146,11 @@
                             <br>
                             <p style="margin: 0;">Your withdrawal request has been approved and processed.</p>
                             <br>
-                            <p style="margin: 0;"><strong>${{ number_format($data['net_amount'], 2) }}</strong> has been sent to your <strong>{{ $data['coin'] }}</strong> wallet:</p>
-                            <p style="margin: 5px 0; word-break: break-all;"><strong>{{ $data['wallet_address'] }}</strong></p>
+                            <p style="margin: 0;"><strong>{{ config('app.currency') }}{{ number_format($data['net_amount'], 2) }}</strong> has been sent to your bank account:</p>
+                            <p style="margin: 5px 0;"><strong>{{ $data['bank_name'] }}</strong></p>
+                            <p style="margin: 5px 0;"><strong>{{ $data['account_name'] }} - {{ $data['account_number'] }}</strong></p>
                             <br>
-                            <p style="margin: 0;"><small>Note: A withdrawal fee of ${{ number_format($data['fee'], 2) }} was deducted from your requested amount of ${{ number_format($data['amount'], 2) }}.</small></p>
+                            <p style="margin: 0;"><small>Note: A withdrawal fee of {{ config('app.currency') }}{{ number_format($data['fee'], 2) }} was deducted from your requested amount of {{ config('app.currency') }}{{ number_format($data['amount'], 2) }}.</small></p>
                         </td>
                     </tr>
                  

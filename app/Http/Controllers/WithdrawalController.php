@@ -44,6 +44,9 @@ class WithdrawalController extends Controller
                     'name' => auth()->user()->name,
                     'amount' => $request->amount,
                     'coin' => $selectedCoin->companyWallet->coin,
+                    'bank_name' => $selectedCoin->bank_name,
+                    'account_name' => $selectedCoin->account_name,
+                    'account_number' => $selectedCoin->account_number,
                     'wallet_address' => $selectedCoin->wallet_address
                 ];
     

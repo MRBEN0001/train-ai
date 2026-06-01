@@ -47,7 +47,6 @@ class PayInvestor extends Command
 
             foreach ($activeInvestments as $investment) {
                 $startDate = Carbon::parse($investment->start_date);
-                $investmentEndDate = Carbon::parse($investment->investment_end_date)->startOfDay();
                 $today = Carbon::today();
                 $nextPaymentDate = $investment->next_payment_date ? Carbon::parse($investment->next_payment_date)->startOfDay() : $startDate->copy()->addDay();
                 $lastPaymentDate = $investment->last_payment_date ? Carbon::parse($investment->last_payment_date)->startOfDay() : null;
@@ -55,28 +54,9 @@ class PayInvestor extends Command
                 // Check if today is the payment date and payment hasn't been made today
                 // Compare dates only (not datetime) to ensure it works regardless of time of day
                 $shouldPayToday = ($today->toDateString() >= $nextPaymentDate->toDateString()) && ($lastPaymentDate === null || $lastPaymentDate->toDateString() != $today->toDateString());
-                $isLastDay = $today->eq($investmentEndDate);
-                $hasEnded = $today->gt($investmentEndDate);
+                $hasFinishedPayouts = (int) $investment->working_days_paid >= 30;
                 
-                // If investment has ended (past the end date), close it and return capital
-                if ($hasEnded && $investment->status === investmentStatuses()['active']) {
-                    $coinInvested = Coin::where('user_id', $investment->user_id)
-                        ->where('company_wallet_id', $investment->company_wallet_id)
-                        ->first();
-                    
-                    if ($coinInvested) {
-                        // Return capital to coin wallet
-                        $coinInvested->update([
-                            'balance' => $coinInvested->balance + $investment->amount
-                        ]);
-                        
-                        // Return capital to account balance
-                        $investment->user->account->update([
-                            'balance' => $investment->user->account->balance + $investment->amount,
-                        ]);
-                    }
-                    
-                    // Close the investment
+                if ($hasFinishedPayouts && $investment->status === investmentStatuses()['active']) {
                     $investment->update([
                         'status' => investmentStatuses()['closed']
                     ]);
@@ -84,8 +64,7 @@ class PayInvestor extends Command
                     continue;
                 }
 
-                // Check if today is the payment date (including the last day)
-                if ($shouldPayToday || $isLastDay) {
+                if ($shouldPayToday) {
                     $coinInvested = Coin::where('user_id', $investment->user_id)
                         ->where('company_wallet_id', $investment->company_wallet_id)
                         ->first();
@@ -94,8 +73,7 @@ class PayInvestor extends Command
                         continue;
                     }
 
-                    // Use the stored ROI value which already includes the no-withdrawal bonus
-                    // The bonus was calculated and stored when the investment was created
+                    // Stored ROI is the daily capital-plus-profit payout for this AI package.
                     $totalDailyReturn = floatval($investment->roi);
                     
                     // Get user account (still needed for other operations)
@@ -115,26 +93,15 @@ class PayInvestor extends Command
                     // Note: AG tokens for no-withdrawal bonus are now given when investment is created,
                     // not during daily payments. This was moved to InvestmentService.
 
-                    // Update last payment date
+                    $workingDaysPaid = $investment->working_days_paid + 1;
+
                     $investment->update([
                         'last_payment_date' => Carbon::today(),
                         'next_payment_date' => Carbon::tomorrow(),
-                        'working_days_paid' => $investment->working_days_paid + 1
+                        'working_days_paid' => $workingDaysPaid
                     ]);
                     
-                    // If today is the last day (investment_end_date), also return capital and close investment
-                    if ($isLastDay) {
-                        // Return capital to coin wallet
-                        $coinInvested->update([
-                            'balance' => $coinInvested->balance + $investment->amount
-                        ]);
-                        
-                        // Return capital to account balance
-                        $account->update([
-                            'balance' => $account->balance + $investment->amount,
-                        ]);
-                        
-                        // Close the investment
+                    if ($workingDaysPaid >= 30) {
                         $investment->update([
                             'status' => investmentStatuses()['closed']
                         ]);
@@ -249,7 +216,7 @@ class PayInvestor extends Command
 
     private function payInvestorReferral($investment)
     {
-        // New referral system: $1 per referral (paid when investment is made, not daily)
+        // Referral commission is paid when a referred user buys an AI package.
         // This is handled in InvestmentService, so this method is kept for compatibility
     }
 }

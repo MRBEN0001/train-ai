@@ -18,15 +18,21 @@ class CoinsRelationManager extends RelationManager
 {
     protected static string $relationship = 'coins';
 
-    protected static ?string $recordTitleAttribute = 'wallet_address';
+    protected static ?string $recordTitleAttribute = 'account_number';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('wallet_address')
+                Forms\Components\TextInput::make('bank_name')
                     ->required()
                     ->maxLength(255),
+                Forms\Components\TextInput::make('account_name')
+                    ->required()
+                    ->maxLength(255),
+                Forms\Components\TextInput::make('account_number')
+                    ->required()
+                    ->maxLength(50),
             ]);
     }
 
@@ -34,7 +40,9 @@ class CoinsRelationManager extends RelationManager
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('wallet_address'),
+                Tables\Columns\TextColumn::make('bank_name'),
+                Tables\Columns\TextColumn::make('account_name'),
+                Tables\Columns\TextColumn::make('account_number'),
                 Tables\Columns\TextColumn::make('companyWallet.coin'),
                 Tables\Columns\TextColumn::make('balance'),
             ])

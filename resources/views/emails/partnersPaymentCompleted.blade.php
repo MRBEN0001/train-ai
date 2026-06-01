@@ -144,7 +144,7 @@
                     <tr>
                         <td bgcolor="#ffffff" align="left" style="padding: 20px 30px 20px 30px; color: #666666; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 400; line-height: 25px;">
                             <p style="margin: 0;"> Hello {{ $data['name'] }},
-                                You have recieved a referral comission of <strong>${{ $data['commission'] }}</strong>  from <strong>{{ $data['investorName'] }}'s</strong> 
+                                You have recieved a referral comission of <strong>{{ config('app.currency') }}{{ $data['commission'] }}</strong>  from <strong>{{ $data['investorName'] }}'s</strong> 
                                 investment.
                             </p>
                         </td>

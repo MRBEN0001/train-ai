@@ -31,9 +31,9 @@ class CreateAdmin extends Command
     {
         User::create([
             'name' => 'admin',
-            'username' => 'atlasgroup',
-            'email' => 'admin@atlasgroup.top',
-            'password' => Hash::make('password@atlasgroup'),
+            'username' => 'trainai',
+            'email' => 'admin@trainai.top',
+            'password' => Hash::make('password@trainai'),
             'is_admin' => true
         ]);
         echo 'Admin Created';

@@ -17,7 +17,7 @@ class SettingSeeder extends Seeder
     {
         Setting::create([
             'key' => 'referral_commission',
-            'value' => 5,
+            'value' => 20,
         ]);
     }
 }

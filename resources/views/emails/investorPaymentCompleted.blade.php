@@ -153,7 +153,7 @@
                     <!-- COPY -->
                     <tr>
                         <td bgcolor="#ffffff" align="left" style="padding: 0px 30px 20px 30px; color: #666666; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 400; line-height: 25px;">
-                            <p style="margin: 0;">The sum of <strong>${{ $data['roi'] }}</strong> has been deposited to your <strong>{{ $data['coin'] }}</strong> wallet <br>
+                            <p style="margin: 0;">The sum of <strong>{{ config('app.currency') }}{{ $data['roi'] }}</strong> has been deposited to your account balance <br>
                                 Contact us at <a href="mailto:{{ config('app.email') }}">{{ config('app.email') }}</a> for any enquiry or concern.
                             </p>
                         </td>

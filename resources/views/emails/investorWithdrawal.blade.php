@@ -67,9 +67,11 @@
         <p>Your withdrawal request has been received and is being processed.</p>
 
         <div class="details">
-            <p><strong>Amount:</strong> ${{ $data['amount'] }}</p>
+            <p><strong>Amount:</strong> {{ config('app.currency') }}{{ $data['amount'] }}</p>
             <p><strong>Coin:</strong> {{ $data['coin'] }}</p>
-            <p><strong>Wallet Address:</strong> {{ $data['wallet_address'] }}</p>
+            <p><strong>Bank Name:</strong> {{ $data['bank_name'] }}</p>
+            <p><strong>Account Name:</strong> {{ $data['account_name'] }}</p>
+            <p><strong>Account Number:</strong> {{ $data['account_number'] }}</p>
         </div>
 
         <p>Thank you for choosing us</p>
